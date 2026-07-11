@@ -69,7 +69,9 @@ nav button:hover {
 }
 
 .hero-image img {
-    width: 500px;
+    width: 450px;
+    height: 500px;
+    object-fit: cover;
     border-radius: 20px;
 }
 
@@ -86,6 +88,50 @@ nav button:hover {
 .hero-content button:hover {
     background-color: #5a3d2b;
 }
+
+.about{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 80px;
+}
+
+.about-image img {
+    width: 500px;
+    border-radius: 20px;
+}
+
+.about-content {
+    width: 45%;
+}
+
+.about-content h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    color: #6f4e37;
+}
+
+.about-content p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.about-content button {
+    background-color: #6f4e37;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.about-content button:hover {
+    background-color: #5a3d2b;
+}
+
+
 
 
 
