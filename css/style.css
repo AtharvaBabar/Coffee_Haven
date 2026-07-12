@@ -131,6 +131,62 @@ nav button:hover {
     background-color: #5a3d2b;
 }
 
+.menu {
+    padding: 80px;
+    text-align: center;
+}
+
+.menu h2{
+    font-size: 42px;
+    color: #6f4e37;
+    margin-bottom: 15px;
+}
+
+.menu p {
+    font-size: 18px;
+    margin-bottom: 50px;
+}
+
+.menu-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.menu-card {
+    width: 250px;
+    padding: 25px;
+    border-radius: 15px;
+    background-color: #f8f5f2;
+}
+
+.menu-card h3{
+    color: #6f4e37;
+    margin-bottom: 15px;
+}
+
+
+.menu-card p{
+    margin-bottom: 20px;
+}
+
+.menu-card span{
+    font-size: 20px;
+    font-weight: bold;
+    color: #6f4e37;
+}
+
+.menu-card {
+    transition: 0.3s;
+}
+
+.menu-card:hover {
+    transform: translateY(-10px);
+}
+
+
+
 
 
 
