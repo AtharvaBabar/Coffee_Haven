@@ -88,8 +88,7 @@ Run `index.html` in your browser.
 
 ## 📌 Live Demo
 
-Coming Soon...
-(Will be updated after deployment.)
+🌐 https://atharvababar.github.io/Coffee_Haven/
 
 ## 👨‍💻 Author
 
