@@ -1,25 +1,225 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coffee Shop Landing Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coffee Shop Landing Page</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
 
-  <link rel="stylesheet" href="./css/style.css" />
-</head>
+  <body>
+    <header>
+      <nav>
+        <h2 class="logo">
+          <i class="fa-solid fa-mug-hot"></i>
+          Coffee Haven
+        </h2>
 
-<body>
-  <header>
-    <nav>
-      <h2 class="logo">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button class="btn">Order Now</button>
+      </nav>
+    </header>
+    <main>
+      <!-- Hero Section -->
+      <section id="home" class="hero">
+        <div class="hero-content">
+          <h1>Freshly Brewed Coffee, Crafted with Passion</h1>
+
+          <p>
+            Experience the perfect blend of rich flavors, premium beans, and a
+            cozy atmosphere. Every cup is brewed with love.
+          </p>
+
+          <div class="hero-buttons">
+            <button class="btn">Order Now</button>
+            <button class="btn">View Menu</button>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="./images/hero-coffee.jpg" alt="Cup of Coffee" />
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="about">
+        <div class="about-image">
+          <img src="./images/about-coffee.jpg" alt="Coffee Shop" />
+        </div>
+
+        <div class="about-content">
+          <h2>About Our Coffee</h2>
+
+          <p>
+            We believe every cup of coffee tells a story. Using carefully
+            selected beans and expert brewing techniques, we create a warm and
+            memorable coffee experience for every customer.
+          </p>
+
+          <button class="btn">Read More</button>
+        </div>
+      </section>
+
+      <!-- Menu Section -->
+      <section id="menu" class="menu">
+        <h2>Our Menu</h2>
+        <p>Freshly Brewed for Every Coffee Lover.</p>
+
+        <div class="menu-container">
+          <div class="menu-card">
+            <h3>Espresso</h3>
+            <p>Rich and bold espresso shot.</p>
+            <span>₹149</span>
+          </div>
+
+          <div class="menu-card">
+            <h3>Cappuccino</h3>
+            <p>Espresso with steamed milk foam.</p>
+            <span>₹199</span>
+          </div>
+
+          <div class="menu-card">
+            <h3>Latte</h3>
+            <p>Smooth espresso with creamy milk.</p>
+            <span>₹179</span>
+          </div>
+
+          <div class="menu-card">
+            <h3>Mocha</h3>
+            <p>Chocolate flavored coffee delight.</p>
+            <span>₹229</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section-->
+      <section class="testimonials">
+        <h2>What Our Customers Say</h2>
+        <p>
+          Every Cup Creates a Smile
+          <i class="fa-solid fa-mug-hot"></i>
+        </p>
+
+        <div class="testimonial-container">
+          <div class="testimonial-card">
+            <img src="./images/customer-1.jpg" alt="Emily Johnson" />
+
+            <h3>Emily Johnson</h3>
+
+            <p>
+              "The coffee here is absolutely amazing! The atmosphere is warm and
+              cozy."
+            </p>
+
+            <span class="stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </span>
+          </div>
+
+          <div class="testimonial-card">
+            <img src="./images/customer-2.jpg" alt="Michael Brown" />
+
+            <h3>Michael Brown</h3>
+
+            <p>
+              "One of the best cafés I've ever visited. Every cup tastes
+              perfect!"
+            </p>
+
+            <span class="stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </span>
+          </div>
+
+          <div class="testimonial-card">
+            <img src="./images/customer-3.jpg" alt="Sophia Wilson" />
+
+            <h3>Sophia Wilson</h3>
+
+            <p>"Coffee Haven feels like my second home. Highly recommended!"</p>
+
+            <span class="stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+        <p>We'd love to hear from you!</p>
+
+        <div class="contact-info">
+          <div class="info-card">
+            <i class="fa-solid fa-location-dot"></i>
+            <h3>Address</h3>
+            <p>Pune, Maharashtra, India</p>
+          </div>
+
+          <div class="info-card">
+            <i class="fa-solid fa-phone"></i>
+            <h3>Phone</h3>
+            <p>+91 80105 43210</p>
+          </div>
+
+          <div class="info-card">
+            <i class="fa-solid fa-envelope"></i>
+            <h3>Email</h3>
+            <p>contact@coffeehaven.com</p>
+          </div>
+        </div>
+
+        <form>
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Enter your name" />
+
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Enter your email" />
+
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            rows="5"
+            placeholder="Write your message"
+          ></textarea>
+
+          <button class="btn" type="submit">Send Message</button>
+        </form>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer>
+      <h2 class="footer-logo">
         <i class="fa-solid fa-mug-hot"></i>
         Coffee Haven
       </h2>
@@ -31,225 +231,30 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
 
-      <button class="btn">Order Now</button>
-    </nav>
-  </header>
-  <main>
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-      <div class="hero-content">
-        <h1>Freshly Brewed Coffee, Crafted with Passion</h1>
-
-        <p>
-          Experience the perfect blend of rich flavors, premium beans, and a
-          cozy atmosphere. Every cup is brewed with love.
-        </p>
-
-        <div class="hero-buttons">
-          <button class="btn">Order Now</button>
-          <button class="btn">View Menu</button>
-        </div>
-      </div>
-
-      <div class="hero-image">
-        <img src="./images/hero-coffee.jpg" alt="Cup of Coffee" />
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-      <div class="about-image">
-        <img src="./images/about-coffee.jpg" alt="Coffee Shop" />
-      </div>
-
-      <div class="about-content">
-        <h2>About Our Coffee</h2>
-
-        <p>
-          We believe every cup of coffee tells a story. Using carefully
-          selected beans and expert brewing techniques, we create a warm and
-          memorable coffee experience for every customer.
-        </p>
-
-        <button class="btn">Read More</button>
-      </div>
-    </section>
-
-    <!-- Menu Section -->
-    <section id="menu" class="menu">
-      <h2>Our Menu</h2>
-      <p>Freshly Brewed for Every Coffee Lover.</p>
-
-      <div class="menu-container">
-        <div class="menu-card">
-          <h3>Espresso</h3>
-          <p>Rich and bold espresso shot.</p>
-          <span>₹149</span>
-        </div>
-
-        <div class="menu-card">
-          <h3>Cappuccino</h3>
-          <p>Espresso with steamed milk foam.</p>
-          <span>₹199</span>
-        </div>
-
-        <div class="menu-card">
-          <h3>Latte</h3>
-          <p>Smooth espresso with creamy milk.</p>
-          <span>₹179</span>
-        </div>
-
-        <div class="menu-card">
-          <h3>Mocha</h3>
-          <p>Chocolate flavored coffee delight.</p>
-          <span>₹229</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Testimonials Section-->
-    <section class="testimonials">
-      <h2>What Our Customers Say</h2>
       <p>
-        Every Cup Creates a Smile
-        <i class="fa-solid fa-mug-hot"></i>
+        <i class="fa-solid fa-location-dot"></i>
+        Pune, Maharashtra, India
       </p>
 
-      <div class="testimonial-container">
-        <div class="testimonial-card">
-          <img src="./images/customer-1.jpg" alt="Emily Johnson" />
+      <p>
+        <i class="fa-solid fa-envelope"></i>
+        contact@coffeehaven.com
+      </p>
 
-          <h3>Emily Johnson</h3>
+      <p>
+        <i class="fa-solid fa-phone"></i>
+        +91 80105 43210
+      </p>
 
-          <p>
-            "The coffee here is absolutely amazing! The atmosphere is warm and
-            cozy."
-          </p>
-
-          <span class="stars">
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-          </span>
-        </div>
-
-        <div class="testimonial-card">
-          <img src="./images/customer-2.jpg" alt="Michael Brown" />
-
-          <h3>Michael Brown</h3>
-
-          <p>
-            "One of the best cafés I've ever visited. Every cup tastes
-            perfect!"
-          </p>
-
-          <span class="stars">
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-          </span>
-        </div>
-
-        <div class="testimonial-card">
-          <img src="./images/customer-3.jpg" alt="Sophia Wilson" />
-
-          <h3>Sophia Wilson</h3>
-
-          <p>"Coffee Haven feels like my second home. Highly recommended!"</p>
-
-          <span class="stars">
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-      <h2>Contact Us</h2>
-      <p>We'd love to hear from you!</p>
-
-      <div class="contact-info">
-        <div class="info-card">
-          <i class="fa-solid fa-location-dot"></i>
-          <h3>Address</h3>
-          <p>Pune, Maharashtra, India</p>
-        </div>
-
-        <div class="info-card">
-          <i class="fa-solid fa-phone"></i>
-          <h3>Phone</h3>
-          <p>+91 80105 43210</p>
-        </div>
-
-        <div class="info-card">
-          <i class="fa-solid fa-envelope"></i>
-          <h3>Email</h3>
-          <p>contact@coffeehaven.com</p>
-        </div>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
       </div>
 
-      <form>
-        <label for="name">Name</label>
-        <input type="text" id="name" placeholder="Enter your name" />
+      <p>&copy; 2026 Coffee Haven. All Rights Reserved.</p>
+    </footer>
 
-        <label for="email">Email</label>
-        <input type="email" id="email" placeholder="Enter your email" />
-
-        <label for="message">Message</label>
-        <textarea id="message" rows="5" placeholder="Write your message"></textarea>
-
-        <button class="btn" type="submit">Send Message</button>
-      </form>
-      </div>
-    </section>
-  </main>
-  <!-- Footer -->
-  <footer>
-    <h2 class="footer-logo">
-      <i class="fa-solid fa-mug-hot"></i>
-      Coffee Haven
-    </h2>
-
-    <ul>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#menu">Menu</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-
-    <p>
-      <i class="fa-solid fa-location-dot"></i>
-      Pune, Maharashtra, India
-    </p>
-
-    <p>
-      <i class="fa-solid fa-envelope"></i>
-      contact@coffeehaven.com
-    </p>
-
-    <p>
-      <i class="fa-solid fa-phone"></i>
-      +91 80105 43210
-    </p>
-
-    <div class="social-icons">
-      <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-      <a href="#"><i class="fa-brands fa-instagram"></i></a>
-      <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
-    </div>
-
-    <p>&copy; 2026 Coffee Haven. All Rights Reserved.</p>
-  </footer>
-
-  <script src="./js/script.js"></script>
-</body>
-
+    <script src="./js/script.js"></script>
+  </body>
 </html>
