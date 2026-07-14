@@ -77,6 +77,14 @@ nav ul li a:hover {
   color: #6f4e37;
 }
 
+nav ul li a.active {
+  color: #6f4e37;
+}
+
+nav ul li a.active::after {
+  width: 100%;
+}
+
 .hero {
   display: flex;
   justify-content: space-between;
@@ -574,4 +582,41 @@ footer i {
   .social-icons a {
     font-size: 20px;
   }
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#scrollTopBtn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+
+  width: 50px;
+  height: 50px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #6f4e37;
+  color: white;
+
+  cursor: pointer;
+
+  display: none;
+
+  transition: 0.3s;
+}
+
+#scrollTopBtn:hover {
+  background: #5a3d2b;
+  transform: scale(1.1);
 }
