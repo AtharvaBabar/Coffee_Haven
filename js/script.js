@@ -54,3 +54,14 @@ scrollBtn.addEventListener("click", () => {
     behavior: "smooth",
   });
 });
+
+const menuToggle = document.getElementById("menuToggle");
+const mobileNav = document.querySelector(".nav-links");
+
+menuToggle.addEventListener("click", () => {
+  mobileNav.classList.toggle("active");
+
+  menuToggle.innerHTML = mobileNav.classList.contains("active")
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+});
