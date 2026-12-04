@@ -115,3 +115,87 @@ themeToggle.addEventListener("click", () => {
 
   updateThemeButton();
 });
+
+// ===========================
+// Contact Form Validation
+// ===========================
+
+const contactForm = document.getElementById("contactForm");
+
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const messageInput = document.getElementById("message");
+
+const formMessage = document.getElementById("formMessage");
+
+// Display error message
+function showError(input, message) {
+  input.classList.add("invalid");
+
+  const error = document.createElement("p");
+  error.className = "form-error";
+  error.textContent = message;
+
+  input.insertAdjacentElement("afterend", error);
+}
+
+// Clear previous errors
+function clearErrors() {
+  document.querySelectorAll(".form-error").forEach((error) => {
+    error.remove();
+  });
+
+  document.querySelectorAll(".invalid").forEach((input) => {
+    input.classList.remove("invalid");
+  });
+
+  formMessage.textContent = "";
+  formMessage.className = "";
+}
+
+// Form submission
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  clearErrors();
+
+  let isValid = true;
+
+  const name = nameInput.value.trim();
+  const email = emailInput.value.trim();
+  const message = messageInput.value.trim();
+
+  // Name validation
+  if (name === "") {
+    showError(nameInput, "Please enter your name.");
+    isValid = false;
+  }
+
+  // Email validation
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (email === "") {
+    showError(emailInput, "Please enter your email.");
+    isValid = false;
+  } else if (!emailPattern.test(email)) {
+    showError(emailInput, "Please enter a valid email address.");
+    isValid = false;
+  }
+
+  // Message validation
+  if (message === "") {
+    showError(messageInput, "Please enter your message.");
+    isValid = false;
+  }
+
+  // Stop if validation fails
+  if (!isValid) {
+    return;
+  }
+
+  // Successful validation
+  formMessage.textContent = "Your message has been validated successfully!";
+  formMessage.className = "success";
+
+  contactForm.reset();
+});

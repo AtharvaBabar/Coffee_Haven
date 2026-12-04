@@ -646,7 +646,6 @@ footer i {
   transform: scale(1.1);
 }
 
-
 /* ===========================
    Dark Mode & Theme Toggle
 =========================== */
@@ -911,4 +910,55 @@ body.dark-mode .theme-icon {
   .theme-icon {
     transition: none;
   }
+}
+
+/* ===========================
+   Contact Form Validation
+=========================== */
+
+.form-error {
+  color: #dc3545;
+  font-size: 13px;
+  text-align: left;
+  margin-top: -15px;
+  margin-bottom: 15px;
+}
+
+.contact input.invalid,
+.contact textarea.invalid {
+  border: 1px solid #dc3545;
+}
+
+#formMessage {
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+
+#formMessage.success {
+  color: #198754;
+}
+
+#formMessage.error {
+  color: #dc3545;
+}
+
+/* Dark Mode */
+
+body.dark-mode .form-error {
+  color: #ff7777;
+}
+
+body.dark-mode #formMessage.success {
+  color: #75d69c;
+}
+
+body.dark-mode #formMessage.error {
+  color: #ff7777;
+}
+
+body.dark-mode .contact input.invalid,
+body.dark-mode .contact textarea.invalid {
+  border-color: #ff7777;
 }
