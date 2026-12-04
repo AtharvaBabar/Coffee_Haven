@@ -645,3 +645,270 @@ footer i {
   background: #5a3d2b;
   transform: scale(1.1);
 }
+
+
+/* ===========================
+   Dark Mode & Theme Toggle
+=========================== */
+
+/* Theme Toggle Button */
+
+.theme-toggle {
+  width: 54px;
+  height: 30px;
+  padding: 3px;
+
+  display: flex;
+  align-items: center;
+
+  border: none;
+  border-radius: 30px;
+
+  background-color: #e8dfd8;
+  cursor: pointer;
+
+  transition: background-color 0.3s ease;
+}
+
+.theme-icon {
+  width: 24px;
+  height: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background-color: #6f4e37;
+  color: #ffffff;
+
+  font-size: 13px;
+
+  transform: translateX(0);
+
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background-color: #d8ccc3;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid #8b5e3c;
+  outline-offset: 3px;
+}
+
+/* Main Dark Mode */
+
+body.dark-mode {
+  background-color: #1e1e1e;
+  color: #f5f5f5;
+}
+
+/* Navbar */
+
+body.dark-mode nav {
+  background-color: #252525;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .logo,
+body.dark-mode .logo i {
+  color: #d7a86e;
+}
+
+/* Navigation Links */
+
+body.dark-mode nav ul li a {
+  color: #f5f5f5;
+}
+
+body.dark-mode nav ul li a:hover,
+body.dark-mode nav ul li a.active {
+  color: #d7a86e;
+}
+
+body.dark-mode nav ul li a::after {
+  background-color: #d7a86e;
+}
+
+/* Hamburger Menu */
+
+body.dark-mode .menu-toggle {
+  color: #f5d7b2;
+}
+
+body.dark-mode .nav-links {
+  background-color: #252525;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .nav-links li a {
+  color: #f5f5f5;
+}
+
+body.dark-mode .nav-links li a:hover,
+body.dark-mode .nav-links li a.active {
+  color: #d7a86e;
+}
+
+/* Hero Section */
+
+body.dark-mode .hero-content h1 {
+  color: #d7a86e;
+}
+
+body.dark-mode .hero-content p {
+  color: #dddddd;
+}
+
+/* About Section */
+
+body.dark-mode .about-content h2 {
+  color: #d7a86e;
+}
+
+body.dark-mode .about-content p {
+  color: #dddddd;
+}
+
+/* Menu Section */
+
+body.dark-mode .menu h2 {
+  color: #d7a86e;
+}
+
+body.dark-mode .menu > p {
+  color: #dddddd;
+}
+
+body.dark-mode .menu-card {
+  background-color: #2a2a2a;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .menu-card h3 {
+  color: #d7a86e;
+}
+
+body.dark-mode .menu-card p {
+  color: #dddddd;
+}
+
+body.dark-mode .menu-card span {
+  color: #d7a86e;
+}
+
+/* Testimonials Section */
+
+body.dark-mode .testimonials h2 {
+  color: #d7a86e;
+}
+
+body.dark-mode .testimonials > p {
+  color: #dddddd;
+}
+
+body.dark-mode .testimonial-card {
+  background-color: #2a2a2a;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .testimonial-card h3 {
+  color: #d7a86e;
+}
+
+body.dark-mode .testimonial-card p {
+  color: #dddddd;
+}
+
+/* Contact Section */
+
+body.dark-mode .contact h2 {
+  color: #d7a86e;
+}
+
+body.dark-mode .contact > p {
+  color: #dddddd;
+}
+
+body.dark-mode .contact label {
+  color: #f5f5f5;
+}
+
+body.dark-mode .info-card i,
+body.dark-mode .info-card h3 {
+  color: #d7a86e;
+}
+
+body.dark-mode .info-card p {
+  color: #dddddd;
+}
+
+body.dark-mode .contact input,
+body.dark-mode .contact textarea {
+  background-color: #2a2a2a;
+  color: #ffffff;
+  border: 1px solid #555555;
+}
+
+body.dark-mode .contact input::placeholder,
+body.dark-mode .contact textarea::placeholder {
+  color: #aaaaaa;
+}
+
+body.dark-mode .contact input:focus,
+body.dark-mode .contact textarea:focus {
+  outline: 2px solid #8b5e3c;
+  border-color: #8b5e3c;
+}
+
+/* Buttons */
+
+body.dark-mode .btn {
+  background-color: #8b5e3c;
+  color: #ffffff;
+}
+
+body.dark-mode .btn:hover {
+  background-color: #a8754b;
+}
+
+/* Scroll to Top */
+
+body.dark-mode #scrollTopBtn {
+  background-color: #8b5e3c;
+}
+
+body.dark-mode #scrollTopBtn:hover {
+  background-color: #a8754b;
+}
+
+/* Theme Toggle - Dark Mode */
+
+body.dark-mode .theme-toggle {
+  background-color: #555555;
+}
+
+body.dark-mode .theme-toggle:hover {
+  background-color: #666666;
+}
+
+body.dark-mode .theme-icon {
+  background-color: #f5d7b2;
+  color: #3d2b1f;
+  transform: translateX(24px);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-icon {
+    transition: none;
+  }
+}

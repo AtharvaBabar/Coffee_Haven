@@ -65,3 +65,53 @@ menuToggle.addEventListener("click", () => {
     ? '<i class="fa-solid fa-xmark"></i>'
     : '<i class="fa-solid fa-bars"></i>';
 });
+
+
+// ===========================
+// Dark Mode Toggle
+// ===========================
+
+const themeToggle = document.getElementById("themeToggle");
+const themeIcon = document.querySelector(".theme-icon");
+
+// Restore saved theme
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "dark") {
+  document.body.classList.add("dark-mode");
+} else {
+  document.body.classList.remove("dark-mode");
+}
+
+// Update theme button
+function updateThemeButton() {
+  const isDarkMode = document.body.classList.contains("dark-mode");
+
+  themeIcon.innerHTML = isDarkMode
+    ? '<i class="fa-solid fa-moon"></i>'
+    : '<i class="fa-solid fa-sun"></i>';
+
+  themeToggle.setAttribute("aria-pressed", isDarkMode);
+
+  themeToggle.setAttribute(
+    "aria-label",
+    isDarkMode ? "Switch to light mode" : "Switch to dark mode"
+  );
+}
+
+// Set correct icon on page load
+updateThemeButton();
+
+// Toggle theme
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+
+  const isDarkMode = document.body.classList.contains("dark-mode");
+
+  localStorage.setItem(
+    "theme",
+    isDarkMode ? "dark" : "light"
+  );
+
+  updateThemeButton();
+});
