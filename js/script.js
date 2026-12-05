@@ -1,7 +1,11 @@
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll("nav ul li a");
+/* ===========================
+   Active Navigation
+=========================== */
 
-window.addEventListener("scroll", () => {
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll("nav .nav-links a");
+
+function updateActiveNav() {
   let current = "";
 
   sections.forEach((section) => {
@@ -13,13 +17,15 @@ window.addEventListener("scroll", () => {
   });
 
   navLinks.forEach((link) => {
-    link.classList.remove("active");
-
-    if (link.getAttribute("href") === `#${current}`) {
-      link.classList.add("active");
-    }
+    link.classList.toggle(
+      "active",
+      link.getAttribute("href") === `#${current}`
+    );
   });
-});
+}
+
+window.addEventListener("scroll", updateActiveNav);
+window.addEventListener("load", updateActiveNav);
 
 /* ===========================
    Scroll Reveal Animation
