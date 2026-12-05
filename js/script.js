@@ -21,21 +21,32 @@ window.addEventListener("scroll", () => {
   });
 });
 
-const fadeElements = document.querySelectorAll(
-  ".about, .menu, .testimonials, .contact",
+/* ===========================
+   Scroll Reveal Animation
+=========================== */
+
+const revealElements = document.querySelectorAll(
+  ".about, .menu, .testimonials, .contact"
 );
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
-    }
-  });
-});
+const revealObserver = new IntersectionObserver(
+  (entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+      } else {
+        entry.target.classList.remove("show");
+      }
+    });
+  },
+  {
+    threshold: 0.15,
+  }
+);
 
-fadeElements.forEach((element) => {
+revealElements.forEach((element) => {
   element.classList.add("fade-in");
-  observer.observe(element);
+  revealObserver.observe(element);
 });
 
 const scrollBtn = document.getElementById("scrollTopBtn");
