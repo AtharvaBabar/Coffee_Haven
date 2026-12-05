@@ -53,9 +53,9 @@ const scrollBtn = document.getElementById("scrollTopBtn");
 
 window.addEventListener("scroll", () => {
   if (window.scrollY > 400) {
-    scrollBtn.style.display = "block";
+    scrollBtn.classList.add("visible");
   } else {
-    scrollBtn.style.display = "none";
+    scrollBtn.classList.remove("visible");
   }
 });
 
