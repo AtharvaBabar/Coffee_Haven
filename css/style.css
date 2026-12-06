@@ -1,17 +1,29 @@
+/* ===========================
+   Global Styles and Reset
+=========================== */
+
+/* Remove default browser spacing and use border-box sizing */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* Enable smooth scrolling when navigating between sections */
 html {
   scroll-behavior: smooth;
 }
 
+/* Set the default font for the entire website */
 body {
   font-family: "Poppins", sans-serif;
 }
 
+/* ===========================
+   Header and Navigation
+=========================== */
+
+/* Style the navigation bar and keep it visible while scrolling */
 nav {
   display: flex;
   justify-content: space-between;
@@ -27,12 +39,14 @@ nav {
   z-index: 1000;
 }
 
+/* Arrange navigation links horizontally */
 nav ul {
   display: flex;
   list-style: none;
   gap: 30px;
 }
 
+/* Style individual navigation links */
 nav ul li a {
   text-decoration: none;
   color: #333;
@@ -41,6 +55,7 @@ nav ul li a {
   transition: color 0.3s ease;
 }
 
+/* Create an animated underline below navigation links */
 nav ul li a::after {
   content: "";
   position: absolute;
@@ -54,10 +69,12 @@ nav ul li a::after {
   transition: width 0.3s ease;
 }
 
+/* Expand the underline when hovering over a navigation link */
 nav ul li a:hover::after {
   width: 100%;
 }
 
+/* Style the website logo */
 .logo {
   display: flex;
   align-items: center;
@@ -68,23 +85,32 @@ nav ul li a:hover::after {
   color: #6f4e37;
 }
 
+/* Style the coffee icon beside the logo */
 .logo i {
   color: #8b5e3c;
   font-size: 28px;
 }
 
+/* Change navigation link colour on hover */
 nav ul li a:hover {
   color: #6f4e37;
 }
 
+/* Highlight the currently active navigation link */
 nav ul li a.active {
   color: #6f4e37;
 }
 
+/* Keep the underline visible on the active navigation link */
 nav ul li a.active::after {
   width: 100%;
 }
 
+/* ===========================
+   Hero Section
+=========================== */
+
+/* Arrange the hero content and image side by side */
 .hero {
   display: flex;
   justify-content: space-between;
@@ -93,6 +119,7 @@ nav ul li a.active::after {
   padding: 100px 80px;
 }
 
+/* Style the main heading */
 .hero-content h1 {
   font-size: 56px;
   line-height: 1.2;
@@ -100,6 +127,7 @@ nav ul li a.active::after {
   margin-bottom: 20px;
 }
 
+/* Style the hero description */
 .hero-content p {
   font-size: 18px;
   line-height: 1.8;
@@ -107,6 +135,7 @@ nav ul li a.active::after {
   color: #555;
 }
 
+/* Set the hero image dimensions and appearance */
 .hero-image img {
   width: 450px;
   height: 500px;
@@ -114,12 +143,18 @@ nav ul li a.active::after {
   border-radius: 20px;
 }
 
+/* Arrange the hero buttons horizontally */
 .hero-buttons {
   display: flex;
   gap: 15px;
   margin-top: 30px;
 }
 
+/* ===========================
+   About Section
+=========================== */
+
+/* Arrange the About section image and content */
 .about {
   display: flex;
   justify-content: space-between;
@@ -128,43 +163,55 @@ nav ul li a.active::after {
   padding: 80px;
 }
 
+/* Set the About section image dimensions */
 .about-image img {
   width: 500px;
   border-radius: 20px;
 }
 
+/* Control the width of the About section content */
 .about-content {
   width: 45%;
 }
 
+/* Style the About section heading */
 .about-content h2 {
   font-size: 42px;
   margin-bottom: 20px;
   color: #6f4e37;
 }
 
+/* Style the About section description */
 .about-content p {
   font-size: 18px;
   line-height: 1.8;
   margin-bottom: 30px;
 }
 
+/* ===========================
+   Menu Section
+=========================== */
+
+/* Set spacing and alignment for the menu section */
 .menu {
   padding: 80px;
   text-align: center;
 }
 
+/* Style the menu heading */
 .menu h2 {
   font-size: 42px;
   color: #6f4e37;
   margin-bottom: 15px;
 }
 
+/* Style the menu section description */
 .menu p {
   font-size: 18px;
   margin-bottom: 50px;
 }
 
+/* Arrange menu cards using Flexbox and allow wrapping */
 .menu-container {
   display: flex;
   justify-content: center;
@@ -172,6 +219,7 @@ nav ul li a.active::after {
   flex-wrap: wrap;
 }
 
+/* Style individual menu cards */
 .menu-card {
   width: 250px;
   padding: 30px;
@@ -183,15 +231,18 @@ nav ul li a.active::after {
     box-shadow 0.3s ease;
 }
 
+/* Style menu item names */
 .menu-card h3 {
   color: #6f4e37;
   margin-bottom: 15px;
 }
 
+/* Style menu item descriptions */
 .menu-card p {
   margin-bottom: 20px;
 }
 
+/* Style menu item prices */
 .menu-card span {
   display: block;
   margin-top: 15px;
@@ -200,32 +251,42 @@ nav ul li a.active::after {
   color: #8b5e3c;
 }
 
+/* Add a lifting effect when hovering over menu cards */
 .menu-card:hover {
   transform: translateY(-10px);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
 }
 
+/* ===========================
+   Testimonials Section
+=========================== */
+
+/* Set spacing and alignment for testimonials */
 .testimonials {
   padding: 80px;
   text-align: center;
 }
 
+/* Style the testimonials heading */
 .testimonials h2 {
   font-size: 42px;
   color: #6f4e37;
   margin-bottom: 15px;
 }
 
+/* Style the testimonials description */
 .testimonials p {
   font-size: 18px;
   margin-bottom: 50px;
 }
 
+/* Style the coffee icon beside the testimonials description */
 .testimonials p i {
   color: #6f4e37;
   margin-left: 6px;
 }
 
+/* Arrange testimonial cards using Flexbox */
 .testimonial-container {
   display: flex;
   justify-content: center;
@@ -233,6 +294,7 @@ nav ul li a.active::after {
   flex-wrap: wrap;
 }
 
+/* Style individual testimonial cards */
 .testimonial-card {
   width: 320px;
   padding: 25px;
@@ -244,6 +306,7 @@ nav ul li a.active::after {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
+/* Display customer images as circular portraits */
 .testimonial-card img {
   width: 100px;
   height: 100px;
@@ -253,58 +316,73 @@ nav ul li a.active::after {
   border: 4px solid #f5d7b2;
 }
 
+/* Style customer names */
 .testimonial-card h3 {
   color: #6f4e37;
   margin-bottom: 15px;
 }
 
+/* Style customer review text */
 .testimonial-card p {
   line-height: 1.7;
   margin-bottom: 20px;
 }
 
+/* Set the default appearance of testimonial ratings */
 .testimonial-card span {
   color: gold;
   font-size: 20px;
 }
 
+/* Add a lifting effect when hovering over testimonial cards */
 .testimonial-card:hover {
   transform: translateY(-10px);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
 }
 
+/* Keep the star rating elements together */
 .stars {
   display: inline-block;
   margin-top: 15px;
 }
 
+/* Style individual rating stars */
 .stars i {
   color: #f4b400;
   font-size: 18px;
   margin: 0 2px;
 }
 
+/* ===========================
+   Contact Section
+=========================== */
+
+/* Set spacing and alignment for the contact section */
 .contact {
   padding: 80px;
   text-align: center;
 }
 
+/* Style the contact section heading */
 .contact h2 {
   font-size: 42px;
   color: #6f4e37;
   margin-bottom: 15px;
 }
 
+/* Style the contact section description */
 .contact p {
   font-size: 18px;
   margin-bottom: 40px;
 }
 
+/* Set the maximum width and centre the contact form */
 .contact form {
   max-width: 700px;
   margin: 0 auto;
 }
 
+/* Style form labels */
 .contact label {
   display: block;
   text-align: left;
@@ -312,6 +390,7 @@ nav ul li a.active::after {
   font-weight: bold;
 }
 
+/* Style contact form input fields and textarea */
 .contact input,
 .contact textarea {
   width: 100%;
@@ -321,6 +400,7 @@ nav ul li a.active::after {
   border-radius: 8px;
 }
 
+/* Arrange contact information cards */
 .contact-info {
   display: flex;
   justify-content: center;
@@ -329,33 +409,43 @@ nav ul li a.active::after {
   flex-wrap: wrap;
 }
 
+/* Set the dimensions and alignment of contact information cards */
 .info-card {
   width: 220px;
   text-align: center;
   transition: transform 0.3s ease;
 }
 
+/* Add a small lifting effect to contact information cards */
 .info-card:hover {
   transform: translateY(-5px);
 }
 
+/* Style icons inside contact information cards */
 .info-card i {
   font-size: 32px;
   color: #6f4e37;
   margin-bottom: 15px;
 }
 
+/* Style headings inside contact information cards */
 .info-card h3 {
   color: #6f4e37;
   margin-bottom: 10px;
 }
 
+/* Style text inside contact information cards */
 .info-card p {
   font-size: 16px;
   color: #555;
   margin: 0;
 }
 
+/* ===========================
+   Footer Section
+=========================== */
+
+/* Set the footer background, text colour and alignment */
 footer {
   background-color: #6f4e37;
   color: white;
@@ -363,6 +453,7 @@ footer {
   padding: 40px 20px;
 }
 
+/* Arrange and style the footer logo */
 .footer-logo {
   display: flex;
   justify-content: center;
@@ -373,6 +464,7 @@ footer {
   margin-bottom: 20px;
 }
 
+/* Arrange footer navigation links horizontally */
 footer ul {
   display: flex;
   justify-content: center;
@@ -381,24 +473,29 @@ footer ul {
   margin-bottom: 20px;
 }
 
+/* Style footer navigation links */
 footer ul li a {
   color: white;
   text-decoration: none;
 }
 
+/* Style footer text */
 footer p {
   margin-bottom: 12px;
   color: #f8f5f2;
 }
 
+/* Change footer link colour on hover */
 footer ul li a:hover {
   color: #f5d7b2;
 }
 
+/* Set spacing around social media icons */
 .social-icons {
   margin: 25px 0;
 }
 
+/* Style social media links and icons */
 .social-icons a {
   color: white;
   font-size: 22px;
@@ -406,10 +503,16 @@ footer ul li a:hover {
   transition: 0.3s ease;
 }
 
+/* Change social media icon colour on hover */
 .social-icons a:hover {
   color: #f5d7b2;
 }
 
+/* ===========================
+   Reusable Button Styles
+=========================== */
+
+/* Apply common styling to website buttons */
 .btn {
   background-color: #6f4e37;
   color: white;
@@ -422,11 +525,13 @@ footer ul li a:hover {
     background-color 0.3s ease;
 }
 
+/* Add hover effects to buttons */
 .btn:hover {
   background-color: #5a3d2b;
   transform: scale(1.05);
 }
 
+/* Hide the mobile navigation toggle on larger screens */
 .menu-toggle {
   display: none;
   background: none;
@@ -436,12 +541,14 @@ footer ul li a:hover {
   cursor: pointer;
 }
 
+/* Apply the heading font throughout the website */
 h1,
 h2,
 h3 {
   font-family: "Playfair Display", serif;
 }
 
+/* Set the appearance of icons inside the footer */
 footer i {
   margin-right: 8px;
   color: #f5d7b2;
@@ -451,7 +558,9 @@ footer i {
    Responsive Design
 =========================== */
 
+/* Adjust the website layout for screens 768px and below */
 @media (max-width: 768px) {
+  /* Stack hero content vertically on smaller screens */
   .hero {
     flex-direction: column-reverse;
     text-align: center;
@@ -463,6 +572,7 @@ footer i {
     width: 100%;
   }
 
+  /* Reduce the hero heading size */
   .hero-content h1 {
     font-size: 40px;
   }
@@ -471,21 +581,25 @@ footer i {
     font-size: 16px;
   }
 
+  /* Make the hero image responsive */
   .hero-image img {
     width: 100%;
     max-width: 350px;
     height: auto;
   }
 
+  /* Centre and wrap hero buttons */
   .hero-buttons {
     justify-content: center;
     flex-wrap: wrap;
   }
 
+  /* Reduce navigation spacing on mobile */
   nav {
     padding: 16px 20px;
   }
 
+  /* Display mobile navigation links as a dropdown */
   .nav-links {
     display: none;
     position: absolute;
@@ -503,18 +617,22 @@ footer i {
     box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
   }
 
+  /* Show the navigation menu when it is active */
   .nav-links.active {
     display: flex;
   }
 
+  /* Hide the navigation order button on mobile */
   .nav-order {
     display: none;
   }
 
+  /* Display the hamburger menu button */
   .menu-toggle {
     display: block;
   }
 
+  /* Stack About section content vertically */
   .about {
     flex-direction: column;
     text-align: center;
@@ -526,11 +644,13 @@ footer i {
     width: 100%;
   }
 
+  /* Make the About image responsive */
   .about-image img {
     width: 100%;
     max-width: 400px;
   }
 
+  /* Adjust menu section spacing */
   .menu {
     padding: 60px 20px;
   }
@@ -544,11 +664,13 @@ footer i {
     margin-bottom: 40px;
   }
 
+  /* Make menu cards fit smaller screens */
   .menu-card {
     width: 100%;
     max-width: 320px;
   }
 
+  /* Adjust testimonials section spacing */
   .testimonials {
     padding: 60px 20px;
   }
@@ -561,11 +683,13 @@ footer i {
     font-size: 16px;
   }
 
+  /* Make testimonial cards responsive */
   .testimonial-card {
     width: 100%;
     max-width: 320px;
   }
 
+  /* Adjust contact section spacing */
   .contact {
     padding: 60px 20px;
   }
@@ -578,6 +702,7 @@ footer i {
     font-size: 16px;
   }
 
+  /* Reduce spacing between contact information cards */
   .contact-info {
     gap: 40px;
   }
@@ -587,10 +712,12 @@ footer i {
     max-width: 250px;
   }
 
+  /* Allow the contact form to use the available width */
   .contact form {
     max-width: 100%;
   }
 
+  /* Adjust footer spacing */
   footer {
     padding: 30px 20px;
   }
@@ -599,6 +726,7 @@ footer i {
     font-size: 28px;
   }
 
+  /* Stack footer navigation links vertically */
   footer ul {
     flex-direction: column;
     gap: 15px;
@@ -613,6 +741,7 @@ footer i {
    Scroll Reveal Animation
 =========================== */
 
+/* Set the initial hidden state of reveal elements */
 .fade-in {
   opacity: 0;
   transform: translateY(50px);
@@ -624,13 +753,13 @@ footer i {
   will-change: opacity, transform;
 }
 
+/* Reveal elements when JavaScript adds the show class */
 .fade-in.show {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Accessibility */
-
+/* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .fade-in {
     opacity: 1;
@@ -639,6 +768,11 @@ footer i {
   }
 }
 
+/* ===========================
+   Back to Top Button
+=========================== */
+
+/* Position the button at the bottom-right of the screen */
 #scrollTopBtn {
   position: fixed;
   bottom: 25px;
@@ -661,23 +795,24 @@ footer i {
   z-index: 1000;
 }
 
+/* Make the button visible when JavaScript adds the visible class */
 #scrollTopBtn.visible {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
 
+/* Add a hover effect to the back-to-top button */
 #scrollTopBtn:hover {
   background: #5a3d2b;
   transform: scale(1.1);
 }
 
 /* ===========================
-   Dark Mode & Theme Toggle
+   Dark Mode and Theme Toggle
 =========================== */
 
-/* Theme Toggle Button */
-
+/* Style the theme toggle button */
 .theme-toggle {
   width: 54px;
   height: 30px;
@@ -695,6 +830,7 @@ footer i {
   transition: background-color 0.3s ease;
 }
 
+/* Style the circular icon inside the theme toggle */
 .theme-icon {
   width: 24px;
   height: 24px;
@@ -718,36 +854,36 @@ footer i {
     color 0.3s ease;
 }
 
+/* Change the toggle background on hover */
 .theme-toggle:hover {
   background-color: #d8ccc3;
 }
 
+/* Display a visible outline when the toggle receives keyboard focus */
 .theme-toggle:focus-visible {
   outline: 2px solid #8b5e3c;
   outline-offset: 3px;
 }
 
-/* Main Dark Mode */
-
+/* Apply the main dark mode background and text colours */
 body.dark-mode {
   background-color: #1e1e1e;
   color: #f5f5f5;
 }
 
-/* Navbar */
-
+/* Dark mode navigation bar */
 body.dark-mode nav {
   background-color: #252525;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
 }
 
+/* Dark mode logo */
 body.dark-mode .logo,
 body.dark-mode .logo i {
   color: #d7a86e;
 }
 
-/* Navigation Links */
-
+/* Dark mode navigation links */
 body.dark-mode nav ul li a {
   color: #f5f5f5;
 }
@@ -761,8 +897,7 @@ body.dark-mode nav ul li a::after {
   background-color: #d7a86e;
 }
 
-/* Hamburger Menu */
-
+/* Dark mode hamburger menu */
 body.dark-mode .menu-toggle {
   color: #f5d7b2;
 }
@@ -781,8 +916,7 @@ body.dark-mode .nav-links li a.active {
   color: #d7a86e;
 }
 
-/* Hero Section */
-
+/* Dark mode hero section */
 body.dark-mode .hero-content h1 {
   color: #d7a86e;
 }
@@ -791,8 +925,7 @@ body.dark-mode .hero-content p {
   color: #dddddd;
 }
 
-/* About Section */
-
+/* Dark mode About section */
 body.dark-mode .about-content h2 {
   color: #d7a86e;
 }
@@ -801,8 +934,7 @@ body.dark-mode .about-content p {
   color: #dddddd;
 }
 
-/* Menu Section */
-
+/* Dark mode menu section */
 body.dark-mode .menu h2 {
   color: #d7a86e;
 }
@@ -828,8 +960,7 @@ body.dark-mode .menu-card span {
   color: #d7a86e;
 }
 
-/* Testimonials Section */
-
+/* Dark mode testimonials section */
 body.dark-mode .testimonials h2 {
   color: #d7a86e;
 }
@@ -851,8 +982,7 @@ body.dark-mode .testimonial-card p {
   color: #dddddd;
 }
 
-/* Contact Section */
-
+/* Dark mode contact section */
 body.dark-mode .contact h2 {
   color: #d7a86e;
 }
@@ -892,8 +1022,7 @@ body.dark-mode .contact textarea:focus {
   border-color: #8b5e3c;
 }
 
-/* Buttons */
-
+/* Dark mode buttons */
 body.dark-mode .btn {
   background-color: #8b5e3c;
   color: #ffffff;
@@ -903,8 +1032,7 @@ body.dark-mode .btn:hover {
   background-color: #a8754b;
 }
 
-/* Scroll to Top */
-
+/* Dark mode back-to-top button */
 body.dark-mode #scrollTopBtn {
   background-color: #8b5e3c;
 }
@@ -913,8 +1041,7 @@ body.dark-mode #scrollTopBtn:hover {
   background-color: #a8754b;
 }
 
-/* Theme Toggle - Dark Mode */
-
+/* Dark mode theme toggle */
 body.dark-mode .theme-toggle {
   background-color: #555555;
 }
@@ -923,14 +1050,14 @@ body.dark-mode .theme-toggle:hover {
   background-color: #666666;
 }
 
+/* Move the toggle icon to the right in dark mode */
 body.dark-mode .theme-icon {
   background-color: #f5d7b2;
   color: #3d2b1f;
   transform: translateX(24px);
 }
 
-/* Accessibility */
-
+/* Disable theme toggle transitions for reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle,
   .theme-icon {
@@ -942,6 +1069,7 @@ body.dark-mode .theme-icon {
    Contact Form Validation
 =========================== */
 
+/* Style validation error messages */
 .form-error {
   color: #dc3545;
   font-size: 13px;
@@ -950,11 +1078,13 @@ body.dark-mode .theme-icon {
   margin-bottom: 15px;
 }
 
+/* Highlight invalid form fields */
 .contact input.invalid,
 .contact textarea.invalid {
   border: 1px solid #dc3545;
 }
 
+/* Style the form submission feedback message */
 #formMessage {
   font-size: 15px;
   font-weight: 500;
@@ -962,16 +1092,17 @@ body.dark-mode .theme-icon {
   margin-bottom: 0;
 }
 
+/* Display a success message in green */
 #formMessage.success {
   color: #198754;
 }
 
+/* Display an error message in red */
 #formMessage.error {
   color: #dc3545;
 }
 
-/* Dark Mode */
-
+/* Dark mode validation messages */
 body.dark-mode .form-error {
   color: #ff7777;
 }
@@ -984,14 +1115,17 @@ body.dark-mode #formMessage.error {
   color: #ff7777;
 }
 
+/* Dark mode invalid form field borders */
 body.dark-mode .contact input.invalid,
 body.dark-mode .contact textarea.invalid {
   border-color: #ff7777;
 }
+
 /* ===========================
    Page Loading Animation
 =========================== */
 
+/* Cover the page while the loading animation is active */
 .page-loader {
   position: fixed;
   top: 0;
@@ -1010,27 +1144,32 @@ body.dark-mode .contact textarea.invalid {
     visibility 0.5s ease;
 }
 
+/* Hide the loading overlay after the page loads */
 .page-loader.hidden {
   opacity: 0;
   visibility: hidden;
 }
 
+/* Centre the loading animation content */
 .loader-content {
   text-align: center;
 }
 
+/* Style the coffee icon in the loading screen */
 .loader-content > i {
   font-size: 55px;
   color: #6f4e37;
   margin-bottom: 20px;
 }
 
+/* Style the loading message */
 .loader-content p {
   font-size: 16px;
   color: #6f4e37;
   margin-bottom: 25px;
 }
 
+/* Create the circular loading spinner */
 .loader-spinner {
   width: 35px;
   height: 35px;
@@ -1041,30 +1180,29 @@ body.dark-mode .contact textarea.invalid {
   animation: spin 0.8s linear infinite;
 }
 
+/* Rotate the spinner continuously */
 @keyframes spin {
   to {
     transform: rotate(360deg);
   }
 }
 
-/* Dark Mode */
-
-body.dark-mode .page-loader {
+/* Dark mode loading screen */
+html.dark-mode .page-loader {
   background-color: #1e1e1e;
 }
 
-body.dark-mode .loader-content > i,
-body.dark-mode .loader-content p {
+html.dark-mode .loader-content > i,
+html.dark-mode .loader-content p {
   color: #d7a86e;
 }
 
-body.dark-mode .loader-spinner {
+html.dark-mode .loader-spinner {
   border-color: #555555;
   border-top-color: #d7a86e;
 }
 
-/* Accessibility */
-
+/* Disable loading animation for reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .page-loader,
   .loader-spinner {

@@ -1,43 +1,48 @@
-# ☕ Coffee Haven – Responsive Coffee Shop Landing Page
+# ☕ Coffee Haven — Responsive Coffee Shop Website
 
-A modern, responsive coffee shop landing page built using **HTML5** and **CSS3**. This project was created to practice front-end development fundamentals and responsive web design.
+A modern, responsive coffee shop landing page built using HTML5, CSS3 and JavaScript. This project started as a front-end development practice project and evolved into a more interactive website through continuous improvements.
 
-## 📸 Preview
+## 🌐 Live Demo
 
-![Coffee Haven Screenshot](./images/preview.png)
+[Visit Coffee Haven](https://atharvababar.github.io/Coffee_Haven/)
 
 ## ✨ Features
 
-- ☕ Modern and clean landing page
-- 📱 Fully responsive design
-- 🧭 Sticky navigation bar
-- 🎨 Smooth hover animations
-- ⭐ Customer testimonials
-- 🍽️ Menu section
-- 📞 Contact section
-- 📍 Footer with social media icons
-- 🌐 Smooth scrolling navigation
+- 📱 Responsive design for desktop, tablet and mobile devices
+- 🍔 Responsive hamburger navigation menu
+- 🌙 Dark mode with saved theme preference
+- 📋 Contact form with client-side validation
+- ✨ Scroll reveal animations
+- 🔝 Smooth back-to-top button
+- 🧭 Active navigation while scrolling
+- ☕ Coffee-themed page loading animation
+- 🎨 Interactive buttons and hover effects
+- ⭐ Customer testimonials section
+- 📍 Contact information and social media links
+- Smooth scrolling navigation
 
 ## 🛠️ Built With
 
-- HTML5
-- CSS3
-- Flexbox
-- Responsive Design (Media Queries)
+- HTML5 — Website structure
+- CSS3 — Styling, Flexbox, responsive design and animations
+- JavaScript — Interactivity and DOM manipulation
+- Git — Version control
+- GitHub — Source code hosting and deployment
 - Google Fonts
 - Font Awesome
-- Git
-- GitHub
 
 ## 📂 Project Structure
 
-```
-Coffee_Haven /
+```text
+Coffee_Haven/
 │
 ├── css/
 │   └── style.css
 │
 ├── images/
+│   ├── hero-coffee.jpg
+│   ├── about-coffee.jpg
+│   └── customer images
 │
 ├── js/
 │   └── script.js
@@ -47,55 +52,56 @@ Coffee_Haven /
 └── .gitignore
 ```
 
-## 🚀 What I Learned
+## 🚀 Getting Started
 
-While building this project, I learned:
+To run this project locally:
 
-- Semantic HTML
-- CSS Flexbox
-- Responsive Web Design
-- Media Queries
-- CSS Transitions
-- CSS Transform
-- Sticky Navigation
-- Google Fonts
-- Font Awesome Icons
-- Git & GitHub Workflow
-- Organizing a real-world project structure
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/AtharvaBabar/Coffee_Haven.git
+   ```
+
+2. Open the project folder:
+
+   ```bash
+   cd Coffee_Haven
+   ```
+
+3. Open `index.html` in your browser.
+
+You can also open the project using VS Code and the Live Server extension.
+
+## 📚 What I Learned
+
+While building this project, I gained practical experience with:
+
+- Semantic HTML and website structure
+- CSS Flexbox and responsive layouts
+- CSS transitions, transforms and animations
+- JavaScript fundamentals and DOM manipulation
+- Event listeners and event handling
+- Conditional statements and functions
+- Form validation
+- Intersection Observer API
+- Browser Local Storage
+- Git and GitHub workflow
+- Organizing and maintaining a front-end project
 
 ## 🔮 Future Improvements
 
-After learning JavaScript, I plan to add:
+This version represents the completion of my current front-end development goals for Coffee Haven. Further improvements may be introduced as I learn more about web development.
 
-- 🍔 Responsive Hamburger Menu
-- 🌙 Dark Mode
-- 📋 Contact Form Validation
-- ✨ Scroll Animations
-- 🔝 Back-to-Top Button
-- Active Navigation While Scrolling
+## 📝 Note
 
-## 💻 Installation
-
-Clone the repository:
-
-```bash
-git clone <repository-url>
-```
-
-Open the project folder.
-
-Run `index.html` in your browser.
-
-## 📌 Live Demo
-
-🌐 https://atharvababar.github.io/Coffee_Haven/
+The contact form currently performs client-side validation only. It does not send or store messages because a backend service has not yet been integrated.
 
 ## 👨‍💻 Author
 
 **Atharva Babar**
-GitHub: https://github.com/AtharvaBabar
 
-## ⭐ Acknowledgements
+- GitHub: [AtharvaBabar](https://github.com/AtharvaBabar)
 
-This project was built as part of my Full Stack Web Development learning journey.
-I'm continuously improving my skills by building real-world projects and learning modern web development step by step.
+---
+
+Built as part of my Full Stack Web Development learning journey. Always learning, building and improving!

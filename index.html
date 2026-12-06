@@ -1,41 +1,61 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Basic page information -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Coffee Shop Landing Page</title>
+
+    <!-- Page title -->
+    <title>Coffee Haven | Coffee Shop</title>
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Font Awesome Icons -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     />
 
+    <!-- External CSS file -->
     <link rel="stylesheet" href="./css/style.css" />
+
+    <!-- Restore the saved theme before the page renders -->
+    <script>
+      const savedTheme = localStorage.getItem("theme");
+
+      if (savedTheme === "dark") {
+        document.documentElement.classList.add("dark-mode");
+      }
+    </script>
   </head>
 
   <body>
     <!-- Page Loading Animation -->
-    <div class="page-loader" id="pageLoader">
+    <div class="page-loader" id="pageLoader" role="status" aria-live="polite">
       <div class="loader-content">
-        <i class="fa-solid fa-mug-hot"></i>
+        <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
         <p>Brewing your experience...</p>
         <div class="loader-spinner"></div>
       </div>
     </div>
+
+    <!-- Header and Navigation -->
     <header>
       <nav>
+        <!-- Website Logo -->
         <h2 class="logo">
-          <i class="fa-solid fa-mug-hot"></i>
+          <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
           Coffee Haven
         </h2>
 
-        <ul class="nav-links">
+        <!-- Navigation Links -->
+        <ul class="nav-links" id="primaryNavigation">
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#menu">Menu</a></li>
@@ -43,13 +63,22 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
 
-        <button class="btn nav-order">Order Now</button>
+        <!-- Navigation Order Button -->
+        <button class="btn nav-order" type="button">Order Now</button>
 
-        <button class="menu-toggle" id="menuToggle">
-          <i class="fa-solid fa-bars"></i>
+        <!-- Mobile Navigation Toggle -->
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="primaryNavigation"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
 
-        <!-- Theme Toggle -->
+        <!-- Dark Mode Toggle -->
         <button
           class="theme-toggle"
           id="themeToggle"
@@ -58,49 +87,56 @@
           aria-pressed="false"
         >
           <span class="theme-icon">
-            <i class="fa-solid fa-sun"></i>
+            <i class="fa-solid fa-sun" aria-hidden="true"></i>
           </span>
         </button>
       </nav>
     </header>
+
+    <!-- Main Page Content -->
     <main>
       <!-- Hero Section -->
       <section id="home" class="hero">
         <div class="hero-content">
           <h1>Freshly Brewed Coffee, Crafted with Passion</h1>
-
           <p>
-            Experience the perfect blend of rich flavors, premium beans, and a
-            cozy atmosphere. Every cup is brewed with love.
+            Experience the perfect blend of rich flavors and warm moments with
+            every cup.
           </p>
 
+          <!-- Hero Section Buttons -->
           <div class="hero-buttons">
-            <button class="btn">Order Now</button>
-            <button class="btn">View Menu</button>
+            <button class="btn" type="button">Order Now</button>
+            <button class="btn" type="button">View Menu</button>
           </div>
         </div>
 
+        <!-- Hero Image -->
         <div class="hero-image">
-          <img src="./images/hero-coffee.jpg" alt="Cup of Coffee" />
+          <img
+            src="./images/hero-coffee.jpg"
+            alt="Freshly brewed cup of coffee"
+          />
         </div>
       </section>
 
       <!-- About Section -->
       <section id="about" class="about">
         <div class="about-image">
-          <img src="./images/about-coffee.jpg" alt="Coffee Shop" />
+          <img
+            src="./images/about-coffee.jpg"
+            alt="Inside the Coffee Haven café"
+            loading="lazy"
+          />
         </div>
 
         <div class="about-content">
           <h2>About Our Coffee</h2>
-
           <p>
-            We believe every cup of coffee tells a story. Using carefully
-            selected beans and expert brewing techniques, we create a warm and
-            memorable coffee experience for every customer.
+            At Coffee Haven, we believe every cup tells a story. We serve
+            freshly brewed coffee made with passion and care.
           </p>
-
-          <button class="btn">Read More</button>
+          <button class="btn" type="button">Read More</button>
         </div>
       </section>
 
@@ -109,52 +145,60 @@
         <h2>Our Menu</h2>
         <p>Freshly Brewed for Every Coffee Lover.</p>
 
+        <!-- Menu Items Container -->
         <div class="menu-container">
+          <!-- Espresso -->
           <div class="menu-card">
             <h3>Espresso</h3>
-            <p>Rich and bold espresso shot.</p>
+            <p>A bold and rich shot of freshly brewed coffee.</p>
             <span>₹149</span>
           </div>
 
+          <!-- Cappuccino -->
           <div class="menu-card">
             <h3>Cappuccino</h3>
-            <p>Espresso with steamed milk foam.</p>
+            <p>A smooth blend of espresso, steamed milk and foam.</p>
             <span>₹199</span>
           </div>
 
+          <!-- Latte -->
           <div class="menu-card">
             <h3>Latte</h3>
-            <p>Smooth espresso with creamy milk.</p>
+            <p>A creamy coffee with a delicate layer of milk foam.</p>
             <span>₹179</span>
           </div>
 
+          <!-- Mocha -->
           <div class="menu-card">
             <h3>Mocha</h3>
-            <p>Chocolate flavored coffee delight.</p>
+            <p>A delicious combination of coffee and chocolate.</p>
             <span>₹229</span>
           </div>
         </div>
       </section>
 
-      <!-- Testimonials Section-->
+      <!-- Testimonials Section -->
       <section id="testimonials" class="testimonials">
         <h2>What Our Customers Say</h2>
         <p>
           Every Cup Creates a Smile
-          <i class="fa-solid fa-mug-hot"></i>
+          <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
         </p>
 
+        <!-- Customer Testimonials -->
         <div class="testimonial-container">
+          <!-- Testimonial 1 -->
           <div class="testimonial-card">
-            <img src="./images/customer-1.jpg" alt="Emily Johnson" />
-
+            <img
+              src="./images/customer-1.jpg"
+              alt="Customer Emily Johnson"
+              loading="lazy"
+            />
             <h3>Emily Johnson</h3>
-
             <p>
               "The coffee here is absolutely amazing! The atmosphere is warm and
               cozy."
             </p>
-
             <span class="stars">
               <i class="fa-solid fa-star"></i>
               <i class="fa-solid fa-star"></i>
@@ -164,16 +208,18 @@
             </span>
           </div>
 
+          <!-- Testimonial 2 -->
           <div class="testimonial-card">
-            <img src="./images/customer-2.jpg" alt="Michael Brown" />
-
+            <img
+              src="./images/customer-2.jpg"
+              alt="Customer Michael Brown"
+              loading="lazy"
+            />
             <h3>Michael Brown</h3>
-
             <p>
               "One of the best cafés I've ever visited. Every cup tastes
               perfect!"
             </p>
-
             <span class="stars">
               <i class="fa-solid fa-star"></i>
               <i class="fa-solid fa-star"></i>
@@ -182,13 +228,15 @@
             </span>
           </div>
 
+          <!-- Testimonial 3 -->
           <div class="testimonial-card">
-            <img src="./images/customer-3.jpg" alt="Sophia Wilson" />
-
+            <img
+              src="./images/customer-3.jpg"
+              alt="Customer Sophia Wilson"
+              loading="lazy"
+            />
             <h3>Sophia Wilson</h3>
-
             <p>"Coffee Haven feels like my second home. Highly recommended!"</p>
-
             <span class="stars">
               <i class="fa-solid fa-star"></i>
               <i class="fa-solid fa-star"></i>
@@ -205,52 +253,69 @@
         <h2>Contact Us</h2>
         <p>We'd love to hear from you!</p>
 
+        <!-- Contact Information -->
         <div class="contact-info">
           <div class="info-card">
-            <i class="fa-solid fa-location-dot"></i>
-            <h3>Address</h3>
-            <p>Pune, Maharashtra, India</p>
+            <p>Address</p>
+            <span>Pune, Maharashtra, India</span>
           </div>
 
           <div class="info-card">
-            <i class="fa-solid fa-phone"></i>
-            <h3>Phone</h3>
-            <p>+91 80105 43210</p>
+            <p>Phone</p>
+            <span>+91 80105 43210</span>
           </div>
 
           <div class="info-card">
-            <i class="fa-solid fa-envelope"></i>
-            <h3>Email</h3>
-            <p>contact@coffeehaven.com</p>
+            <p>Email</p>
+            <span>contact@coffeehaven.com</span>
           </div>
         </div>
 
+        <!-- Contact Form -->
         <form id="contactForm" novalidate>
           <label for="name">Name</label>
-          <input type="text" id="name" placeholder="Enter your name" />
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your name"
+            autocomplete="name"
+          />
 
           <label for="email">Email</label>
-          <input type="email" id="email" placeholder="Enter your email" />
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+          />
 
           <label for="message">Message</label>
           <textarea
             id="message"
+            name="message"
             rows="5"
             placeholder="Write your message"
           ></textarea>
 
           <button class="btn" type="submit">Send Message</button>
-          <p id="formMessage"></p>
+
+          <!-- Form Validation Feedback -->
+          <p id="formMessage" aria-live="polite"></p>
         </form>
       </section>
     </main>
-    <!-- Footer -->
+
+    <!-- Footer Section -->
     <footer>
+      <!-- Footer Logo -->
       <h2 class="footer-logo">
-        <i class="fa-solid fa-mug-hot"></i>
+        <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
         Coffee Haven
       </h2>
 
+      <!-- Footer Navigation -->
       <ul>
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
@@ -259,34 +324,32 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
 
-      <p>
-        <i class="fa-solid fa-location-dot"></i>
-        Pune, Maharashtra, India
-      </p>
+      <!-- Contact Details -->
+      <p>Pune, Maharashtra | contact@coffeehaven.com | +91 80105 43210</p>
 
-      <p>
-        <i class="fa-solid fa-envelope"></i>
-        contact@coffeehaven.com
-      </p>
-
-      <p>
-        <i class="fa-solid fa-phone"></i>
-        +91 80105 43210
-      </p>
-
+      <!-- Social Media Links: Add actual profile URLs when available -->
       <div class="social-icons">
-        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="#"><i class="fa-brands fa-instagram"></i></a>
-        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        </a>
+        <a href="#" aria-label="X">
+          <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+        </a>
       </div>
 
+      <!-- Copyright -->
       <p>&copy; 2026 Coffee Haven. All Rights Reserved.</p>
     </footer>
 
+    <!-- Back to Top Button -->
     <button id="scrollTopBtn" type="button" aria-label="Back to top">
-      <i class="fa-solid fa-arrow-up"></i>
+      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
     </button>
 
+    <!-- External JavaScript File -->
     <script src="./js/script.js"></script>
   </body>
 </html>
