@@ -216,3 +216,13 @@ contactForm.addEventListener("submit", (event) => {
 
   contactForm.reset();
 });
+
+// ===========================
+// Page Loading Animation
+// ===========================
+
+const pageLoader = document.getElementById("pageLoader");
+
+window.addEventListener("load", () => {
+  pageLoader.classList.add("hidden");
+});
