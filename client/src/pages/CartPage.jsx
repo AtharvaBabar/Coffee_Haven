@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
+import { ArrowLeft, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useCart } from "../context/CartContext";
 
 function CartPage() {
@@ -14,95 +14,98 @@ function CartPage() {
 
   return (
     <main className="cart-page">
-      <section className="cart-hero">
-        <span className="eyebrow">YOUR SELECTION</span>
-        <h1>
-          Your Shopping <span>Cart.</span>
-        </h1>
-        <p>Review your favourite coffee selections before checkout.</p>
-      </section>
+      <div className="cart-container">
+        <div className="cart-heading">
+          <h1>Your Shopping Cart</h1>
+          <p>{cartCount} items in your cart</p>
+        </div>
 
-      <section className="cart-content">
         {cartItems.length === 0 ? (
           <div className="cart-empty">
-            <ShoppingBag size={48} />
+            <ShoppingBag size={55} />
             <h2>Your cart is empty</h2>
             <p>Looks like you haven't added any coffee yet.</p>
-            <Link to="/menu" className="cart-shop-btn">
+
+            <Link to="/menu" className="cart-continue-btn">
               Explore Our Menu
             </Link>
           </div>
         ) : (
           <div className="cart-layout">
-            <div className="cart-items-section">
-              <div className="cart-heading">
-                <h2>Your Items ({cartCount})</h2>
+            {/* Cart products */}
+            <section className="cart-items">
+              <div className="cart-items-heading">
+                <h2>Cart Items</h2>
 
                 <button
                   type="button"
                   className="cart-clear-btn"
                   onClick={clearCart}
                 >
+                  <Trash2 size={16} />
                   Clear Cart
                 </button>
               </div>
 
-              <div className="cart-items">
-                {cartItems.map((item) => (
-                  <article className="cart-item" key={item._id}>
-                    <img src={item.image} alt={item.name} />
+              {cartItems.map((item) => (
+                <article className="cart-item" key={item._id}>
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="cart-item-image"
+                  />
 
-                    <div className="cart-item-info">
-                      <span className="eyebrow">{item.category}</span>
-                      <h3>{item.name}</h3>
-                      <strong>₹{item.price}</strong>
+                  <div className="cart-item-info">
+                    <h3>{item.name}</h3>
+                    <p>₹{item.price.toFixed(2)}</p>
 
-                      <div className="cart-quantity">
-                        <button
-                          type="button"
-                          aria-label={`Decrease ${item.name} quantity`}
-                          onClick={() =>
-                            updateQuantity(item._id, item.quantity - 1)
-                          }
-                        >
-                          <Minus size={15} />
-                        </button>
+                    <div className="cart-item-controls">
+                      <button
+                        type="button"
+                        aria-label={`Decrease ${item.name} quantity`}
+                        onClick={() =>
+                          updateQuantity(item._id, item.quantity - 1)
+                        }
+                      >
+                        <Minus size={15} />
+                      </button>
 
-                        <span>{item.quantity}</span>
-
-                        <button
-                          type="button"
-                          aria-label={`Increase ${item.name} quantity`}
-                          onClick={() =>
-                            updateQuantity(item._id, item.quantity + 1)
-                          }
-                        >
-                          <Plus size={15} />
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="cart-item-actions">
-                      <strong>₹{item.price * item.quantity}</strong>
+                      <span>{item.quantity}</span>
 
                       <button
                         type="button"
-                        className="cart-remove-btn"
-                        aria-label={`Remove ${item.name}`}
-                        onClick={() => removeFromCart(item._id)}
+                        aria-label={`Increase ${item.name} quantity`}
+                        onClick={() =>
+                          updateQuantity(item._id, item.quantity + 1)
+                        }
                       >
-                        <Trash2 size={18} />
+                        <Plus size={15} />
                       </button>
                     </div>
-                  </article>
-                ))}
-              </div>
+                  </div>
+
+                  <div className="cart-item-right">
+                    <strong>₹{(item.price * item.quantity).toFixed(2)}</strong>
+
+                    <button
+                      type="button"
+                      className="cart-remove-btn"
+                      aria-label={`Remove ${item.name}`}
+                      onClick={() => removeFromCart(item._id)}
+                    >
+                      <Trash2 size={17} />
+                    </button>
+                  </div>
+                </article>
+              ))}
 
               <Link to="/menu" className="cart-continue-link">
-                ← Continue Shopping
+                <ArrowLeft size={16} />
+                Continue Shopping
               </Link>
-            </div>
+            </section>
 
+            {/* Order summary */}
             <aside className="cart-summary">
               <h2>Order Summary</h2>
 
@@ -113,33 +116,25 @@ function CartPage() {
 
               <div className="cart-summary-row">
                 <span>Subtotal</span>
-                <span>₹{cartTotal}</span>
-              </div>
-
-              <div className="cart-summary-row">
-                <span>Delivery</span>
-                <span>Calculated at checkout</span>
+                <span>₹{cartTotal.toFixed(2)}</span>
               </div>
 
               <div className="cart-summary-total">
-                <span>Total</span>
-                <strong>₹{cartTotal}</strong>
+                <span>Total Amount</span>
+                <strong>₹{cartTotal.toFixed(2)}</strong>
               </div>
 
-              <button
-                type="button"
-                className="cart-checkout-btn"
-                disabled
-                title="Checkout functionality coming soon"
-              >
+              <Link to="/checkout" className="cart-checkout-btn">
                 Proceed to Checkout
-              </button>
+              </Link>
 
-              <p>Freshly prepared, just for you.</p>
+              <p className="cart-summary-note">
+                Payment details will be handled separately.
+              </p>
             </aside>
           </div>
         )}
-      </section>
+      </div>
     </main>
   );
 }

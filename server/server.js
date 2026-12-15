@@ -9,6 +9,7 @@ const connectDB = require("./config/db");
 // Import API routes.
 const contactRoutes = require("./routes/contactRoutes");
 const menuRoutes = require("./routes/menuRoutes");
+const orderRoutes = require("./routes/orderRoutes");
 
 // Initialize the Express application.
 const app = express();
@@ -31,6 +32,7 @@ app.get("/", (req, res) => {
 // Register API routes.
 app.use("/api/contact", contactRoutes);
 app.use("/api/menu", menuRoutes);
+app.use("/api/orders", orderRoutes);
 
 // Connect to MongoDB before starting the server.
 const startServer = async () => {
