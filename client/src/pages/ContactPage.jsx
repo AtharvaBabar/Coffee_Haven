@@ -10,6 +10,8 @@ function ContactPage() {
   });
 
   const [status, setStatus] = useState("");
+  const [statusType, setStatusType] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Update the form whenever the user types.
   const handleChange = (event) => {
@@ -19,20 +21,50 @@ function ContactPage() {
     });
 
     setStatus("");
+    setStatusType("");
   };
 
-  // Temporary frontend submission. Backend integration comes later.
-  const handleSubmit = (event) => {
+  // Submit the contact form to the Express backend.
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
-    setStatus("Thank you! Your message has been received.");
+    setIsSubmitting(true);
+    setStatus("");
+    setStatusType("");
 
-    setFormData({
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    });
+    try {
+      const response = await fetch("http://localhost:5000/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      // Handle unsuccessful API responses.
+      if (!response.ok) {
+        throw new Error(result.message || "Unable to send your message.");
+      }
+
+      // Display success and clear the form.
+      setStatus(result.message);
+      setStatusType("success");
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+    } catch (error) {
+      // Display an error if the request fails.
+      setStatus(error.message || "Something went wrong. Please try again.");
+      setStatusType("error");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -165,12 +197,22 @@ function ContactPage() {
               />
             </div>
 
-            <button type="submit" className="contact-submit-btn">
-              Send Message <Send size={17} />
+            <button
+              type="submit"
+              className="contact-submit-btn"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Sending..." : "Send Message"}
+              <Send size={17} />
             </button>
 
             {status && (
-              <p className="form-success" role="status">
+              <p
+                className={
+                  statusType === "success" ? "form-success" : "form-error"
+                }
+                role={statusType === "error" ? "alert" : "status"}
+              >
                 {status}
               </p>
             )}
