@@ -1,51 +1,56 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
-import { Coffee, ArrowRight, Menu, X } from "lucide-react";
+import { NavLink, Link } from "react-router-dom";
+import { Menu, X, ShoppingBag } from "lucide-react";
+import { useCart } from "../context/CartContext";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { cartCount } = useCart();
 
-  // Close the mobile navigation after selecting a page.
   const closeMenu = () => setMenuOpen(false);
 
-  // Apply the active class to the current page link.
-  const getLinkClass = ({ isActive }) => (isActive ? "active" : "");
-
   return (
-    <header className="navbar">
-      <NavLink to="/" className="brand" onClick={closeMenu}>
-        <Coffee size={27} strokeWidth={1.7} />
-        <span>Coffee Haven</span>
-      </NavLink>
+    <nav className="navbar">
+      <Link to="/" className="nav-logo" onClick={closeMenu}>
+        Coffee Haven
+      </Link>
 
-      <nav className={`nav-links ${menuOpen ? "open" : ""}`}>
-        <NavLink to="/" end className={getLinkClass} onClick={closeMenu}>
+      <div className={`nav-links ${menuOpen ? "open" : ""}`}>
+        <NavLink to="/" onClick={closeMenu}>
           Home
         </NavLink>
-        <NavLink to="/menu" className={getLinkClass} onClick={closeMenu}>
+        <NavLink to="/about" onClick={closeMenu}>
+          About
+        </NavLink>
+        <NavLink to="/menu" onClick={closeMenu}>
           Menu
         </NavLink>
-        <NavLink to="/about" className={getLinkClass} onClick={closeMenu}>
-          About Us
-        </NavLink>
-        <NavLink to="/contact" className={getLinkClass} onClick={closeMenu}>
+        <NavLink to="/contact" onClick={closeMenu}>
           Contact
         </NavLink>
-      </nav>
+      </div>
 
-      <NavLink to="/menu" className="nav-cta">
-        Explore Menu <ArrowRight size={16} />
-      </NavLink>
+      <div className="nav-actions">
+        <Link
+          to="/cart"
+          className="nav-cart"
+          aria-label={`Shopping cart with ${cartCount} items`}
+          onClick={closeMenu}
+        >
+          <ShoppingBag size={21} />
+          {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
+        </Link>
 
-      <button
-        className="mobile-menu"
-        aria-label={menuOpen ? "Close menu" : "Open menu"}
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen(!menuOpen)}
-      >
-        {menuOpen ? <X size={25} /> : <Menu size={25} />}
-      </button>
-    </header>
+        <button
+          className="mobile-menu-btn"
+          type="button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+        >
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+    </nav>
   );
 }
 

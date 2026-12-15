@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Coffee, ShoppingBag, Search } from "lucide-react";
+import { Coffee, ShoppingBag, Search, Minus, Plus } from "lucide-react";
+import { useCart } from "../context/CartContext";
 
 function MenuPage() {
   const [menuItems, setMenuItems] = useState([]);
@@ -8,7 +9,10 @@ function MenuPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Fetch menu products from the backend.
+  // Access shared cart functionality.
+  const { cartItems, addToCart, updateQuantity } = useCart();
+
+  // Fetch products from the backend.
   useEffect(() => {
     const fetchMenuItems = async () => {
       try {
@@ -30,7 +34,7 @@ function MenuPage() {
     fetchMenuItems();
   }, []);
 
-  // Filter products according to the selected category and search term.
+  // Filter products by category and search term.
   const filteredItems = menuItems.filter((item) => {
     const matchesCategory =
       activeCategory === "All" || item.category === activeCategory;
@@ -44,6 +48,12 @@ function MenuPage() {
 
     return matchesCategory && matchesSearch;
   });
+
+  // Find the quantity of a particular product in the cart.
+  const getItemQuantity = (productId) => {
+    const cartItem = cartItems.find((item) => item._id === productId);
+    return cartItem ? cartItem.quantity : 0;
+  };
 
   const categories = ["All", "Hot Coffee", "Cold Coffee"];
 
@@ -85,7 +95,7 @@ function MenuPage() {
           />
         </div>
 
-        {/* Category filter buttons */}
+        {/* Category filters */}
         <div className="menu-filters">
           {categories.map((category) => (
             <button
@@ -111,35 +121,64 @@ function MenuPage() {
           </p>
         ) : (
           <div className="menu-grid">
-            {filteredItems.map((item) => (
-              <article className="menu-card" key={item._id}>
-                <div className="menu-card-image">
-                  <img src={item.image} alt={item.name} />
-                  <span className="menu-category">{item.category}</span>
-                </div>
+            {filteredItems.map((item) => {
+              const quantity = getItemQuantity(item._id);
 
-                <div className="menu-card-info">
-                  <div>
-                    <h3>{item.name}</h3>
-                    <p>{item.description}</p>
+              return (
+                <article className="menu-card" key={item._id}>
+                  <div className="menu-card-image">
+                    <img src={item.image} alt={item.name} />
+                    <span className="menu-category">{item.category}</span>
                   </div>
 
-                  <div className="menu-card-bottom">
-                    <strong>₹{item.price}</strong>
+                  <div className="menu-card-info">
+                    <div>
+                      <h3>{item.name}</h3>
+                      <p>{item.description}</p>
+                    </div>
 
-                    <button
-                      className="menu-add-btn"
-                      type="button"
-                      aria-label={`Add ${item.name} to cart`}
-                      disabled
-                      title="Cart functionality coming soon"
-                    >
-                      <ShoppingBag size={17} />
-                    </button>
+                    <div className="menu-card-bottom">
+                      <strong>₹{item.price}</strong>
+
+                      {quantity === 0 ? (
+                        <button
+                          className="menu-add-btn"
+                          type="button"
+                          aria-label={`Add ${item.name} to cart`}
+                          onClick={() => addToCart(item)}
+                        >
+                          <ShoppingBag size={17} />
+                        </button>
+                      ) : (
+                        <div className="menu-quantity">
+                          <button
+                            type="button"
+                            aria-label={`Decrease ${item.name} quantity`}
+                            onClick={() =>
+                              updateQuantity(item._id, quantity - 1)
+                            }
+                          >
+                            <Minus size={15} />
+                          </button>
+
+                          <span>{quantity}</span>
+
+                          <button
+                            type="button"
+                            aria-label={`Increase ${item.name} quantity`}
+                            onClick={() =>
+                              updateQuantity(item._id, quantity + 1)
+                            }
+                          >
+                            <Plus size={15} />
+                          </button>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         )}
 
