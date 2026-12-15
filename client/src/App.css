@@ -849,3 +849,33 @@
     line-height: 1.7;
   }
 }
+
+/* Menu search bar */
+
+.menu-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 480px;
+  padding: 13px 18px;
+  margin-top: 28px;
+  border: 1px solid #d8c8b8;
+  border-radius: 30px;
+  background: #fff;
+  color: var(--color-muted);
+}
+
+.menu-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.menu-search input::placeholder {
+  color: var(--color-muted);
+}

@@ -6,8 +6,9 @@ require("dotenv").config();
 // Import the MongoDB connection function.
 const connectDB = require("./config/db");
 
-// Import contact routes.
+// Import API routes.
 const contactRoutes = require("./routes/contactRoutes");
+const menuRoutes = require("./routes/menuRoutes");
 
 // Initialize the Express application.
 const app = express();
@@ -19,7 +20,7 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-// Basic API route to check whether the server is running.
+// Basic API health-check route.
 app.get("/", (req, res) => {
     res.status(200).json({
         success: true,
@@ -27,8 +28,9 @@ app.get("/", (req, res) => {
     });
 });
 
-// Contact form API routes.
+// Register API routes.
 app.use("/api/contact", contactRoutes);
+app.use("/api/menu", menuRoutes);
 
 // Connect to MongoDB before starting the server.
 const startServer = async () => {

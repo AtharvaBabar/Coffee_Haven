@@ -1,56 +1,51 @@
-import { Coffee, ShoppingBag } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Coffee, ShoppingBag, Search } from "lucide-react";
 
 function MenuPage() {
-  const menuItems = [
-    {
-      name: "Classic Cappuccino",
-      description: "Rich espresso topped with smooth, velvety milk foam.",
-      price: 180,
-      category: "Hot Coffee",
-      image:
-        "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=800&q=80",
-    },
-    {
-      name: "Signature Espresso",
-      description: "Bold, aromatic espresso with a rich and lasting finish.",
-      price: 140,
-      category: "Hot Coffee",
-      image:
-        "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=800&q=80",
-    },
-    {
-      name: "Caffè Latte",
-      description: "A balanced blend of espresso and steamed milk.",
-      price: 190,
-      category: "Hot Coffee",
-      image:
-        "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=80",
-    },
-    {
-      name: "Iced Caramel Latte",
-      description: "Chilled espresso, creamy milk and caramel sweetness.",
-      price: 220,
-      category: "Cold Coffee",
-      image:
-        "https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=800&q=80",
-    },
-    {
-      name: "Classic Cold Coffee",
-      description: "A refreshing, creamy coffee served over ice.",
-      price: 200,
-      category: "Cold Coffee",
-      image:
-        "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80",
-    },
-    {
-      name: "Mocha Frappe",
-      description: "A chilled chocolate and coffee blend.",
-      price: 240,
-      category: "Cold Coffee",
-      image:
-        "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80",
-    },
-  ];
+  const [menuItems, setMenuItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [searchTerm, setSearchTerm] = useState("");
+
+  // Fetch menu products from the backend.
+  useEffect(() => {
+    const fetchMenuItems = async () => {
+      try {
+        const response = await fetch("http://localhost:5000/api/menu");
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || "Unable to load menu.");
+        }
+
+        setMenuItems(result.data);
+      } catch (error) {
+        setError(error.message || "Something went wrong.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchMenuItems();
+  }, []);
+
+  // Filter products according to the selected category and search term.
+  const filteredItems = menuItems.filter((item) => {
+    const matchesCategory =
+      activeCategory === "All" || item.category === activeCategory;
+
+    const searchText = searchTerm.trim().toLowerCase();
+
+    const matchesSearch =
+      item.name.toLowerCase().includes(searchText) ||
+      item.description.toLowerCase().includes(searchText) ||
+      item.category.toLowerCase().includes(searchText);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  const categories = ["All", "Hot Coffee", "Cold Coffee"];
 
   return (
     <main className="menu-page">
@@ -71,41 +66,82 @@ function MenuPage() {
             <span className="eyebrow">OUR SELECTION</span>
             <h2>Our Coffee Menu</h2>
           </div>
+
           <span className="menu-count">
-            {menuItems.length} Delicious Choices
+            {loading
+              ? "Loading..."
+              : `${filteredItems.length} Delicious Choices`}
           </span>
         </div>
 
-        <div className="menu-grid">
-          {menuItems.map((item) => (
-            <article className="menu-card" key={item.name}>
-              <div className="menu-card-image">
-                <img src={item.image} alt={item.name} />
-                <span className="menu-category">{item.category}</span>
-              </div>
+        {/* Search menu products */}
+        <div className="menu-search">
+          <Search size={19} />
+          <input
+            type="text"
+            placeholder="Search your favourite coffee..."
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+          />
+        </div>
 
-              <div className="menu-card-info">
-                <div>
-                  <h3>{item.name}</h3>
-                  <p>{item.description}</p>
-                </div>
-
-                <div className="menu-card-bottom">
-                  <strong>₹{item.price}</strong>
-                  <button
-                    className="menu-add-btn"
-                    type="button"
-                    aria-label={`Add ${item.name} to cart`}
-                    disabled
-                    title="Cart functionality coming soon"
-                  >
-                    <ShoppingBag size={17} />
-                  </button>
-                </div>
-              </div>
-            </article>
+        {/* Category filter buttons */}
+        <div className="menu-filters">
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              className={`menu-filter-btn ${
+                activeCategory === category ? "active" : ""
+              }`}
+              onClick={() => setActiveCategory(category)}
+            >
+              {category}
+            </button>
           ))}
         </div>
+
+        {loading ? (
+          <p className="menu-note">Loading our delicious menu...</p>
+        ) : error ? (
+          <p className="menu-note">{error}</p>
+        ) : filteredItems.length === 0 ? (
+          <p className="menu-note">
+            No matching coffee found. Try another search.
+          </p>
+        ) : (
+          <div className="menu-grid">
+            {filteredItems.map((item) => (
+              <article className="menu-card" key={item._id}>
+                <div className="menu-card-image">
+                  <img src={item.image} alt={item.name} />
+                  <span className="menu-category">{item.category}</span>
+                </div>
+
+                <div className="menu-card-info">
+                  <div>
+                    <h3>{item.name}</h3>
+                    <p>{item.description}</p>
+                  </div>
+
+                  <div className="menu-card-bottom">
+                    <strong>₹{item.price}</strong>
+
+                    <button
+                      className="menu-add-btn"
+                      type="button"
+                      aria-label={`Add ${item.name} to cart`}
+                      disabled
+                      title="Cart functionality coming soon"
+                    >
+                      <ShoppingBag size={17} />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
 
         <div className="menu-note">
           <Coffee size={22} />

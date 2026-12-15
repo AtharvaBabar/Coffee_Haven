@@ -627,3 +627,32 @@ img {
     padding: 28px 22px;
   }
 }
+
+/* Menu category filters */
+
+.menu-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.menu-filter-btn {
+  padding: 10px 22px;
+  border: 1px solid #d8c8b8;
+  border-radius: 30px;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.menu-filter-btn:hover,
+.menu-filter-btn.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
