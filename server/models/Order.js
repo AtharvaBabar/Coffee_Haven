@@ -15,7 +15,6 @@ const orderItemSchema = new mongoose.Schema({
     price: {
         type: Number,
         required: true,
-        min: 0,
     },
     quantity: {
         type: Number,
@@ -27,48 +26,54 @@ const orderItemSchema = new mongoose.Schema({
 // Main order schema
 const orderSchema = new mongoose.Schema(
     {
-        // Customer information
-        customer: {
-            name: {
-                type: String,
-                required: true,
-                trim: true,
-            },
-            email: {
-                type: String,
-                required: true,
-                trim: true,
-                lowercase: true,
-            },
-            phone: {
-                type: String,
-                required: true,
-                trim: true,
-            },
-            address: {
-                type: String,
-                required: true,
-                trim: true,
-            },
+        // Optional: links an order to a registered customer.
+        // Guest orders will have no user value.
+        user: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            default: null,
         },
 
-        // Products purchased
+        customerName: {
+            type: String,
+            required: true,
+            trim: true,
+        },
+        customerEmail: {
+            type: String,
+            required: true,
+            trim: true,
+            lowercase: true,
+        },
+        customerPhone: {
+            type: String,
+            required: true,
+            trim: true,
+        },
+        customerAddress: {
+            type: String,
+            required: true,
+            trim: true,
+        },
         items: {
             type: [orderItemSchema],
             required: true,
         },
-
-        // Total calculated by the backend
         totalAmount: {
             type: Number,
             required: true,
             min: 0,
         },
-
-        // Order progress
         status: {
             type: String,
-            enum: ["Pending", "Confirmed", "Preparing", "Out for Delivery", "Delivered", "Cancelled"],
+            enum: [
+                "Pending",
+                "Confirmed",
+                "Preparing",
+                "Out for Delivery",
+                "Delivered",
+                "Cancelled",
+            ],
             default: "Pending",
         },
     },

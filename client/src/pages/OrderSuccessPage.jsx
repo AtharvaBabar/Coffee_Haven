@@ -10,6 +10,13 @@ function OrderSuccessPage() {
     return <Navigate to="/menu" replace />;
   }
 
+  // Support the current flat order structure and older order records
+  const customerName = order.customerName || order.customer?.name || "";
+  const customerEmail = order.customerEmail || order.customer?.email || "";
+  const customerPhone = order.customerPhone || order.customer?.phone || "";
+  const customerAddress =
+    order.customerAddress || order.customer?.address || "";
+
   return (
     <main className="order-success-page">
       <div className="order-success-card">
@@ -35,8 +42,11 @@ function OrderSuccessPage() {
             <h2>Order Details</h2>
           </div>
 
-          {order.items.map((item) => (
-            <div className="order-success-item" key={item.productId}>
+          {order.items.map((item, index) => (
+            <div
+              className="order-success-item"
+              key={item._id || item.productId || index}
+            >
               <div>
                 <h3>{item.name}</h3>
                 <p>Quantity: {item.quantity}</p>
@@ -47,8 +57,8 @@ function OrderSuccessPage() {
           ))}
 
           <div className="order-success-total">
-            <span>Total Paid</span>
-            <strong>₹{order.totalAmount.toFixed(2)}</strong>
+            <span>Total Amount</span>
+            <strong>₹{Number(order.totalAmount).toFixed(2)}</strong>
           </div>
 
           <div className="order-success-status">
@@ -59,10 +69,10 @@ function OrderSuccessPage() {
 
         <div className="order-success-customer">
           <h2>Delivery Information</h2>
-          <p>{order.customer.name}</p>
-          <p>{order.customer.email}</p>
-          <p>{order.customer.phone}</p>
-          <p>{order.customer.address}</p>
+          <p>{customerName}</p>
+          <p>{customerEmail}</p>
+          <p>{customerPhone}</p>
+          <p>{customerAddress}</p>
         </div>
 
         <Link to="/menu" className="order-success-btn">

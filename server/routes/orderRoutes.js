@@ -3,44 +3,46 @@ const express = require("express");
 const mongoose = require("mongoose");
 const Order = require("../models/Order");
 const Menu = require("../models/Menu");
+const { protect, optionalAuth } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-// POST /api/orders - Create a new order
-router.post("/", async (req, res) => {
+// Create an order for either a guest or a logged-in customer
+router.post("/", optionalAuth, async (req, res) => {
     try {
-        const { customer, items } = req.body;
+        const {
+            customerName,
+            customerEmail,
+            customerPhone,
+            customerAddress,
+            items,
+        } = req.body;
 
         // Validate customer information
         if (
-            !customer?.name ||
-            !customer?.email ||
-            !customer?.phone ||
-            !customer?.address
+            !customerName ||
+            !customerEmail ||
+            !customerPhone ||
+            !customerAddress ||
+            !items ||
+            !Array.isArray(items) ||
+            items.length === 0
         ) {
             return res.status(400).json({
                 success: false,
-                message: "Please provide all customer details.",
+                message: "Please provide all required order details.",
             });
         }
 
-        // Validate cart items
-        if (!Array.isArray(items) || items.length === 0) {
-            return res.status(400).json({
-                success: false,
-                message: "Your cart is empty.",
-            });
-        }
+        let calculatedTotal = 0;
+        const verifiedItems = [];
 
-        // Fetch actual product prices from MongoDB
-        const orderItems = [];
-        let totalAmount = 0;
-
+        // Verify products and calculate prices using database values
         for (const item of items) {
             if (
-                !mongoose.isValidObjectId(item.productId) ||
-                !Number.isInteger(item.quantity) ||
-                item.quantity < 1
+                !mongoose.Types.ObjectId.isValid(item.productId) ||
+                !Number.isInteger(Number(item.quantity)) ||
+                Number(item.quantity) < 1
             ) {
                 return res.status(400).json({
                     success: false,
@@ -53,25 +55,29 @@ router.post("/", async (req, res) => {
             if (!product) {
                 return res.status(404).json({
                     success: false,
-                    message: "A product in your cart was not found.",
+                    message: "One of the selected products was not found.",
                 });
             }
 
-            orderItems.push({
+            verifiedItems.push({
                 productId: product._id,
                 name: product.name,
                 price: product.price,
-                quantity: item.quantity,
+                quantity: Number(item.quantity),
             });
 
-            totalAmount += product.price * item.quantity;
+            calculatedTotal += product.price * Number(item.quantity);
         }
 
-        // Save the order in MongoDB
+        // Link the order to the logged-in customer when available
         const order = await Order.create({
-            customer,
-            items: orderItems,
-            totalAmount,
+            user: req.user ? req.user.userId : null,
+            customerName,
+            customerEmail,
+            customerPhone,
+            customerAddress,
+            items: verifiedItems,
+            totalAmount: calculatedTotal,
         });
 
         return res.status(201).json({
@@ -84,7 +90,29 @@ router.post("/", async (req, res) => {
 
         return res.status(500).json({
             success: false,
-            message: "Unable to place your order.",
+            message: "Unable to place order.",
+        });
+    }
+});
+
+// Get orders belonging to the logged-in customer
+router.get("/my-orders", protect, async (req, res) => {
+    try {
+        const orders = await Order.find({
+            user: req.user.userId,
+        }).sort({ createdAt: -1 });
+
+        return res.status(200).json({
+            success: true,
+            count: orders.length,
+            data: orders,
+        });
+    } catch (error) {
+        console.error("Fetch customer orders error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to fetch your orders.",
         });
     }
 });

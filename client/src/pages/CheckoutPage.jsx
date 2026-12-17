@@ -2,15 +2,17 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Coffee, ShoppingBag } from "lucide-react";
 import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
 
 function CheckoutPage() {
   const navigate = useNavigate();
 
   const { cartItems, cartTotal, clearCart } = useCart();
+  const { token, user } = useAuth();
 
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
+    name: user?.name || "",
+    email: user?.email || "",
     phone: "",
     address: "",
   });
@@ -41,13 +43,24 @@ function CheckoutPage() {
     setIsSubmitting(true);
 
     try {
+      // Prepare request headers
+      const headers = {
+        "Content-Type": "application/json",
+      };
+
+      // Attach the token only when the customer is logged in
+      if (token) {
+        headers.Authorization = `Bearer ${token}`;
+      }
+
       const response = await fetch("http://localhost:5000/api/orders", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers,
         body: JSON.stringify({
-          customer: formData,
+          customerName: formData.name,
+          customerEmail: formData.email,
+          customerPhone: formData.phone,
+          customerAddress: formData.address,
           items: cartItems.map((item) => ({
             productId: item._id,
             quantity: item.quantity,

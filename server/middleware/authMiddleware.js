@@ -1,26 +1,27 @@
 
 const jwt = require("jsonwebtoken");
 
-// Verify JWT and protect private API routes
-const protect = (req, res, next) => {
+// Verify a token when one is provided, but allow guests to continue
+const optionalAuth = (req, res, next) => {
+    const authHeader = req.headers.authorization;
+
+    // No token means this is a guest request
+    if (!authHeader) {
+        return next();
+    }
+
+    if (!authHeader.startsWith("Bearer ")) {
+        return res.status(401).json({
+            success: false,
+            message: "Invalid authorization format.",
+        });
+    }
+
+    const token = authHeader.split(" ")[1];
+
     try {
-        const authHeader = req.headers.authorization;
-
-        // Check whether the authorization token exists
-        if (!authHeader || !authHeader.startsWith("Bearer ")) {
-            return res.status(401).json({
-                success: false,
-                message: "Authentication required. Please login.",
-            });
-        }
-
-        // Extract the token from the Authorization header
-        const token = authHeader.split(" ")[1];
-
-        // Verify the token using the private JWT secret
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-        // Attach authenticated user information to the request
         req.user = {
             userId: decoded.userId,
             role: decoded.role,
@@ -30,21 +31,39 @@ const protect = (req, res, next) => {
     } catch (error) {
         return res.status(401).json({
             success: false,
-            message: "Invalid or expired authentication token.",
+            message: "Invalid or expired token. Please log in again.",
         });
     }
 };
 
-// Restrict access to administrator accounts
+// Require authentication for protected routes
+const protect = (req, res, next) => {
+    return optionalAuth(req, res, () => {
+        if (!req.user) {
+            return res.status(401).json({
+                success: false,
+                message: "Please log in to access this resource.",
+            });
+        }
+
+        next();
+    });
+};
+
+// Restrict access to administrators
 const adminOnly = (req, res, next) => {
-    if (req.user?.role !== "admin") {
+    if (!req.user || req.user.role !== "admin") {
         return res.status(403).json({
             success: false,
-            message: "Administrator access required.",
+            message: "Access denied. Admin privileges required.",
         });
     }
 
     next();
 };
 
-module.exports = { protect, adminOnly };
+module.exports = {
+    optionalAuth,
+    protect,
+    adminOnly,
+};

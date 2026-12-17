@@ -36,12 +36,15 @@ function Navbar() {
         <NavLink to="/" onClick={closeMenu}>
           Home
         </NavLink>
+
         <NavLink to="/about" onClick={closeMenu}>
           About
         </NavLink>
+
         <NavLink to="/menu" onClick={closeMenu}>
           Menu
         </NavLink>
+
         <NavLink to="/contact" onClick={closeMenu}>
           Contact
         </NavLink>
@@ -51,6 +54,7 @@ function Navbar() {
             <NavLink to="/login" onClick={closeMenu}>
               Login
             </NavLink>
+
             <Link
               to="/register"
               className="nav-register-link"
@@ -61,6 +65,10 @@ function Navbar() {
           </>
         ) : (
           <div className="nav-user-actions">
+            <NavLink to="/my-orders" onClick={closeMenu}>
+              My Orders
+            </NavLink>
+
             <span className="nav-user-greeting">Hi, {user.name}</span>
 
             <button
