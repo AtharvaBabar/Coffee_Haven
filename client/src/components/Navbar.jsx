@@ -69,6 +69,8 @@ function Navbar() {
               My Orders
             </NavLink>
 
+            <NavLink to="/profile">My Profile</NavLink>
+
             <span className="nav-user-greeting">Hi, {user.name}</span>
 
             <button
