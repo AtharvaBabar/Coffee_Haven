@@ -1,0 +1,306 @@
+
+const express = require("express");
+
+const User = require("../models/User");
+const Menu = require("../models/Menu");
+const Order = require("../models/Order");
+
+const { protect, adminOnly } = require("../middleware/authMiddleware");
+
+const router = express.Router();
+
+// Get all customer orders (admin only)
+router.get("/orders", protect, adminOnly, async (req, res) => {
+    try {
+        const orders = await Order.find()
+            .populate("user", "name email")
+            .sort({ createdAt: -1 });
+
+        return res.status(200).json({
+            success: true,
+            count: orders.length,
+            orders,
+        });
+    } catch (error) {
+        console.error("Admin orders error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to fetch customer orders.",
+        });
+    }
+});
+
+// Update an order's status (admin only)
+router.put("/orders/:id/status", protect, adminOnly, async (req, res) => {
+    try {
+        const { status } = req.body;
+
+        // Only allow valid order statuses
+        const allowedStatuses = [
+            "Pending",
+            "Confirmed",
+            "Preparing",
+            "Out for Delivery",
+            "Delivered",
+            "Cancelled",
+        ];
+
+        if (!allowedStatuses.includes(status)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid order status.",
+            });
+        }
+
+        const order = await Order.findById(req.params.id);
+
+        if (!order) {
+            return res.status(404).json({
+                success: false,
+                message: "Order not found.",
+            });
+        }
+
+        order.status = status;
+        await order.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Order status updated successfully.",
+            order,
+        });
+    } catch (error) {
+        console.error("Update order status error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to update order status.",
+        });
+    }
+});
+
+// ========================================
+// ADMIN PRODUCT MANAGEMENT
+// ========================================
+
+// Get all products for admin management
+router.get("/products", protect, adminOnly, async (req, res) => {
+    try {
+        const products = await Menu.find().sort({ createdAt: -1 });
+
+        return res.status(200).json({
+            success: true,
+            count: products.length,
+            products,
+        });
+    } catch (error) {
+        console.error("Admin products fetch error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to fetch products.",
+        });
+    }
+});
+
+// Add a new menu product
+router.post("/products", protect, adminOnly, async (req, res) => {
+    try {
+        const { name, description, price, category, image } = req.body;
+
+        if (
+            !name?.trim() ||
+            !description?.trim() ||
+            price === undefined ||
+            !category ||
+            !image?.trim()
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide all product details.",
+            });
+        }
+
+        if (!Number.isFinite(Number(price)) || Number(price) < 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide a valid product price.",
+            });
+        }
+
+        if (!["Hot Coffee", "Cold Coffee"].includes(category)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid product category.",
+            });
+        }
+
+        const product = await Menu.create({
+            name: name.trim(),
+            description: description.trim(),
+            price: Number(price),
+            category,
+            image: image.trim(),
+        });
+
+        return res.status(201).json({
+            success: true,
+            message: "Product added successfully.",
+            product,
+        });
+    } catch (error) {
+        console.error("Add product error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to add product.",
+        });
+    }
+});
+
+// Update an existing menu product
+router.put("/products/:id", protect, adminOnly, async (req, res) => {
+    try {
+        const { name, description, price, category, image } = req.body;
+
+        if (
+            !name?.trim() ||
+            !description?.trim() ||
+            price === undefined ||
+            !category ||
+            !image?.trim()
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide all product details.",
+            });
+        }
+
+        if (!Number.isFinite(Number(price)) || Number(price) < 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide a valid product price.",
+            });
+        }
+
+        if (!["Hot Coffee", "Cold Coffee"].includes(category)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid product category.",
+            });
+        }
+
+        const product = await Menu.findByIdAndUpdate(
+            req.params.id,
+            {
+                name: name.trim(),
+                description: description.trim(),
+                price: Number(price),
+                category,
+                image: image.trim(),
+            },
+            { new: true, runValidators: true }
+        );
+
+        if (!product) {
+            return res.status(404).json({
+                success: false,
+                message: "Product not found.",
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Product updated successfully.",
+            product,
+        });
+    } catch (error) {
+        console.error("Update product error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to update product.",
+        });
+    }
+});
+
+// Delete a menu product
+router.delete("/products/:id", protect, adminOnly, async (req, res) => {
+    try {
+        const product = await Menu.findByIdAndDelete(req.params.id);
+
+        if (!product) {
+            return res.status(404).json({
+                success: false,
+                message: "Product not found.",
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Product deleted successfully.",
+        });
+    } catch (error) {
+        console.error("Delete product error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to delete product.",
+        });
+    }
+});
+
+// Get dashboard statistics (admin only)
+router.get("/stats", protect, adminOnly, async (req, res) => {
+    try {
+        // Count all registered customers
+        const totalCustomers = await User.countDocuments({
+            role: "customer",
+        });
+
+        // Count all menu products
+        const totalProducts = await Menu.countDocuments();
+
+        // Count all orders
+        const totalOrders = await Order.countDocuments();
+
+        // Calculate revenue, excluding cancelled orders
+        const revenueResult = await Order.aggregate([
+            {
+                $match: {
+                    status: { $ne: "Cancelled" },
+                },
+            },
+            {
+                $group: {
+                    _id: null,
+                    totalRevenue: { $sum: "$totalAmount" },
+                },
+            },
+        ]);
+
+        const totalRevenue = revenueResult.length > 0
+            ? revenueResult[0].totalRevenue
+            : 0;
+
+        return res.status(200).json({
+            success: true,
+            stats: {
+                totalOrders,
+                totalRevenue,
+                totalCustomers,
+                totalProducts,
+            },
+        });
+    } catch (error) {
+        console.error("Admin dashboard error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to fetch dashboard statistics.",
+        });
+    }
+});
+
+module.exports = router;

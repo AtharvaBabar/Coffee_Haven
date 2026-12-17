@@ -65,11 +65,20 @@ function Navbar() {
           </>
         ) : (
           <div className="nav-user-actions">
+            {/* Show dashboard link only to administrators */}
+            {user?.role === "admin" && (
+              <NavLink to="/admin" onClick={closeMenu}>
+                Admin Dashboard
+              </NavLink>
+            )}
+
             <NavLink to="/my-orders" onClick={closeMenu}>
               My Orders
             </NavLink>
 
-            <NavLink to="/profile">My Profile</NavLink>
+            <NavLink to="/profile" onClick={closeMenu}>
+              My Profile
+            </NavLink>
 
             <span className="nav-user-greeting">Hi, {user.name}</span>
 

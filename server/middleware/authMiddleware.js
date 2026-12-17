@@ -1,5 +1,6 @@
 
 const jwt = require("jsonwebtoken");
+const User = require("../models/User");
 
 // Verify a token when one is provided, but allow guests to continue
 const optionalAuth = (req, res, next) => {
@@ -51,15 +52,32 @@ const protect = (req, res, next) => {
 };
 
 // Restrict access to administrators
-const adminOnly = (req, res, next) => {
-    if (!req.user || req.user.role !== "admin") {
-        return res.status(403).json({
+const adminOnly = async (req, res, next) => {
+    try {
+        if (!req.user) {
+            return res.status(401).json({
+                success: false,
+                message: "Please log in first.",
+            });
+        }
+
+        // Fetch the latest user role from the database
+        const user = await User.findById(req.user.userId).select("role");
+
+        if (!user || user.role !== "admin") {
+            return res.status(403).json({
+                success: false,
+                message: "Access denied. Admin privileges required.",
+            });
+        }
+
+        next();
+    } catch (error) {
+        return res.status(500).json({
             success: false,
-            message: "Access denied. Admin privileges required.",
+            message: "Unable to verify administrator access.",
         });
     }
-
-    next();
 };
 
 module.exports = {

@@ -40,6 +40,14 @@ function CheckoutPage() {
       return;
     }
 
+    // Validate the Indian mobile number before placing the order
+    const phoneNumber = formData.phone.replace(/\D/g, "");
+
+    if (!/^[6-9]\d{9}$/.test(phoneNumber)) {
+      setError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -59,7 +67,7 @@ function CheckoutPage() {
         body: JSON.stringify({
           customerName: formData.name,
           customerEmail: formData.email,
-          customerPhone: formData.phone,
+          customerPhone: phoneNumber,
           customerAddress: formData.address,
           items: cartItems.map((item) => ({
             productId: item._id,
@@ -153,9 +161,10 @@ function CheckoutPage() {
                 id="phone"
                 name="phone"
                 type="tel"
-                placeholder="Enter your phone number"
+                placeholder="Enter your 10-digit mobile number"
                 value={formData.phone}
                 onChange={handleChange}
+                maxLength="10"
                 required
               />
             </div>
