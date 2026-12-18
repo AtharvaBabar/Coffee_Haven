@@ -10,6 +10,7 @@ import {
   Package,
   Mail,
   ArrowRight,
+  CalendarDays,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
@@ -23,8 +24,11 @@ function AdminDashboardPage() {
     totalProducts: 0,
   });
 
+  const [recentOrders, setRecentOrders] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [ordersLoading, setOrdersLoading] = useState(true);
   const [error, setError] = useState("");
+  const [ordersError, setOrdersError] = useState("");
 
   // Fetch dashboard statistics from the admin API
   useEffect(() => {
@@ -56,6 +60,45 @@ function AdminDashboardPage() {
       fetchStats();
     }
   }, [token]);
+
+  // Fetch recent orders from the admin API
+  useEffect(() => {
+    const fetchRecentOrders = async () => {
+      try {
+        const response = await fetch("http://localhost:5000/api/admin/orders", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Unable to load recent orders.");
+        }
+
+        // Display only the five most recent orders
+        setRecentOrders((data.orders || []).slice(0, 5));
+      } catch (error) {
+        setOrdersError(error.message);
+      } finally {
+        setOrdersLoading(false);
+      }
+    };
+
+    if (token) {
+      fetchRecentOrders();
+    }
+  }, [token]);
+
+  // Format order dates
+  const formatDate = (date) => {
+    return new Date(date).toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  };
 
   // Dashboard statistics cards
   const statCards = [
@@ -119,6 +162,70 @@ function AdminDashboardPage() {
           })}
         </div>
       )}
+
+      {/* Recent orders */}
+      <section className="admin-recent-orders-section">
+        <div className="admin-recent-orders-heading">
+          <div>
+            <p className="admin-eyebrow">LATEST ACTIVITY</p>
+            <h2>Recent Orders</h2>
+            <p>Keep track of the latest customer orders.</p>
+          </div>
+
+          <Link to="/admin/orders" className="admin-view-all-orders">
+            View All Orders
+            <ArrowRight size={17} />
+          </Link>
+        </div>
+
+        {ordersLoading ? (
+          <p className="admin-message">Loading recent orders...</p>
+        ) : ordersError ? (
+          <div className="admin-error">
+            <AlertCircle size={20} />
+            <span>{ordersError}</span>
+          </div>
+        ) : recentOrders.length === 0 ? (
+          <div className="admin-recent-orders-empty">
+            <ShoppingBag size={30} />
+            <p>No orders have been placed yet.</p>
+          </div>
+        ) : (
+          <div className="admin-recent-orders-list">
+            {recentOrders.map((order) => (
+              <div className="admin-recent-order-card" key={order._id}>
+                <div className="admin-recent-order-info">
+                  <div className="admin-recent-order-icon">
+                    <ShoppingBag size={19} />
+                  </div>
+
+                  <div>
+                    <h3>Order #{order._id.slice(-6).toUpperCase()}</h3>
+                    <p>{order.customerName}</p>
+                  </div>
+                </div>
+
+                <div className="admin-recent-order-date">
+                  <CalendarDays size={15} />
+                  <span>{formatDate(order.createdAt)}</span>
+                </div>
+
+                <div className="admin-recent-order-amount">
+                  ₹{Number(order.totalAmount).toLocaleString("en-IN")}
+                </div>
+
+                <span
+                  className={`admin-order-status status-${order.status
+                    .toLowerCase()
+                    .replaceAll(" ", "-")}`}
+                >
+                  {order.status}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
 
       {/* Admin management navigation */}
       <section className="admin-management-section">
