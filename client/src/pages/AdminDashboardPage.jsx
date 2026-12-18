@@ -8,6 +8,7 @@ import {
   AlertCircle,
   ClipboardList,
   Package,
+  Mail,
   ArrowRight,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
@@ -124,7 +125,7 @@ function AdminDashboardPage() {
         <div className="admin-management-heading">
           <p className="admin-eyebrow">MANAGE YOUR STORE</p>
           <h2>Admin Management</h2>
-          <p>Manage orders and other aspects of your Coffee Haven store.</p>
+          <p>Manage orders, products and customer messages.</p>
         </div>
 
         {/* Management navigation cards */}
@@ -152,6 +153,20 @@ function AdminDashboardPage() {
             <div className="admin-management-content">
               <h3>Product Management</h3>
               <p>Add, edit, delete and manage your coffee menu products.</p>
+            </div>
+
+            <ArrowRight className="admin-management-arrow" size={21} />
+          </Link>
+
+          {/* Customer Messages */}
+          <Link to="/admin/messages" className="admin-management-card">
+            <div className="admin-management-icon">
+              <Mail size={25} />
+            </div>
+
+            <div className="admin-management-content">
+              <h3>Customer Messages</h3>
+              <p>View customer inquiries and manage read messages.</p>
             </div>
 
             <ArrowRight className="admin-management-arrow" size={21} />

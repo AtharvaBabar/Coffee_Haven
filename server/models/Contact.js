@@ -28,6 +28,12 @@ const contactSchema = new mongoose.Schema(
             required: true,
             trim: true,
         },
+
+        // Track whether the admin has read this message.
+        isRead: {
+            type: Boolean,
+            default: false,
+        },
     },
     {
         // Automatically maintain creation and update dates.

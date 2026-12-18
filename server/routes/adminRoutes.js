@@ -4,10 +4,15 @@ const express = require("express");
 const User = require("../models/User");
 const Menu = require("../models/Menu");
 const Order = require("../models/Order");
+const Contact = require("../models/Contact");
 
 const { protect, adminOnly } = require("../middleware/authMiddleware");
 
 const router = express.Router();
+
+// ========================================
+// ADMIN ORDER MANAGEMENT
+// ========================================
 
 // Get all customer orders (admin only)
 router.get("/orders", protect, adminOnly, async (req, res) => {
@@ -250,6 +255,100 @@ router.delete("/products/:id", protect, adminOnly, async (req, res) => {
         });
     }
 });
+
+// ========================================
+// ADMIN CUSTOMER MESSAGE MANAGEMENT
+// ========================================
+
+// Get all customer contact messages
+router.get("/messages", protect, adminOnly, async (req, res) => {
+    try {
+        const messages = await Contact.find().sort({ createdAt: -1 });
+
+        return res.status(200).json({
+            success: true,
+            count: messages.length,
+            messages,
+        });
+    } catch (error) {
+        console.error("Admin messages fetch error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to fetch customer messages.",
+        });
+    }
+});
+
+// Update a message's read status
+router.put("/messages/:id/read", protect, adminOnly, async (req, res) => {
+    try {
+        const { isRead } = req.body;
+
+        if (typeof isRead !== "boolean") {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide a valid read status.",
+            });
+        }
+
+        const message = await Contact.findByIdAndUpdate(
+            req.params.id,
+            { isRead },
+            { new: true, runValidators: true }
+        );
+
+        if (!message) {
+            return res.status(404).json({
+                success: false,
+                message: "Customer message not found.",
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Message read status updated successfully.",
+            contactMessage: message,
+        });
+    } catch (error) {
+        console.error("Update message status error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to update message status.",
+        });
+    }
+});
+
+// Delete a customer contact message
+router.delete("/messages/:id", protect, adminOnly, async (req, res) => {
+    try {
+        const message = await Contact.findByIdAndDelete(req.params.id);
+
+        if (!message) {
+            return res.status(404).json({
+                success: false,
+                message: "Customer message not found.",
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Customer message deleted successfully.",
+        });
+    } catch (error) {
+        console.error("Delete customer message error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to delete customer message.",
+        });
+    }
+});
+
+// ========================================
+// ADMIN DASHBOARD STATISTICS
+// ========================================
 
 // Get dashboard statistics (admin only)
 router.get("/stats", protect, adminOnly, async (req, res) => {
