@@ -5,6 +5,7 @@ import "./App.css";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import BackToTop from "./components/BackToTop";
 
 import HomePage from "./pages/HomePage";
 import MenuPage from "./pages/MenuPage";
@@ -105,6 +106,9 @@ function App() {
       </Routes>
 
       <Footer />
+
+      {/* Floating Back to Top button */}
+      <BackToTop />
     </BrowserRouter>
   );
 }
