@@ -125,7 +125,9 @@ function AdminDashboardPage() {
         <div className="admin-management-heading">
           <p className="admin-eyebrow">MANAGE YOUR STORE</p>
           <h2>Admin Management</h2>
-          <p>Manage orders, products and customer messages.</p>
+          <p>
+            Manage orders, products, customer messages and registered customers.
+          </p>
         </div>
 
         {/* Management navigation cards */}
@@ -167,6 +169,20 @@ function AdminDashboardPage() {
             <div className="admin-management-content">
               <h3>Customer Messages</h3>
               <p>View customer inquiries and manage read messages.</p>
+            </div>
+
+            <ArrowRight className="admin-management-arrow" size={21} />
+          </Link>
+
+          {/* Customer Management */}
+          <Link to="/admin/customers" className="admin-management-card">
+            <div className="admin-management-icon">
+              <Users size={25} />
+            </div>
+
+            <div className="admin-management-content">
+              <h3>Customer Management</h3>
+              <p>View registered customers and their order history.</p>
             </div>
 
             <ArrowRight className="admin-management-arrow" size={21} />

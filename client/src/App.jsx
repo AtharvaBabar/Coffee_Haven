@@ -22,6 +22,7 @@ import AdminRoute from "./components/AdminRoute";
 import AdminOrdersPage from "./pages/AdminOrdersPage";
 import AdminProductsPage from "./pages/AdminProductsPage";
 import AdminMessagesPage from "./pages/AdminMessagesPage";
+import AdminCustomersPage from "./pages/AdminCustomersPage";
 
 // Scroll to top whenever the page changes
 function ScrollToTop() {
@@ -89,6 +90,15 @@ function App() {
           element={
             <AdminRoute>
               <AdminMessagesPage />
+            </AdminRoute>
+          }
+        />
+
+        <Route
+          path="/admin/customers"
+          element={
+            <AdminRoute>
+              <AdminCustomersPage />
             </AdminRoute>
           }
         />
