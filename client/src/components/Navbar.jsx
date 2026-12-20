@@ -1,17 +1,32 @@
 import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
-import { Menu, X, ShoppingBag, Coffee } from "lucide-react";
+import {
+  Menu,
+  X,
+  ShoppingBag,
+  Coffee,
+  UserCircle,
+  ChevronDown,
+  Package,
+  LayoutDashboard,
+  LogOut,
+  User,
+} from "lucide-react";
 
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
 
   const { cartCount } = useCart();
   const { user, isAuthenticated, logout } = useAuth();
 
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setAccountOpen(false);
+  };
 
   const handleLogout = () => {
     logout();
@@ -31,7 +46,7 @@ function Navbar() {
         </span>
       </Link>
 
-      {/* Navigation links */}
+      {/* Main navigation links */}
       <div className={`nav-links ${menuOpen ? "open" : ""}`}>
         <NavLink to="/" onClick={closeMenu}>
           Home
@@ -49,8 +64,9 @@ function Navbar() {
           Contact
         </NavLink>
 
+        {/* Account options for logged-out visitors */}
         {!isAuthenticated ? (
-          <>
+          <div className="nav-guest-actions">
             <NavLink to="/login" onClick={closeMenu}>
               Login
             </NavLink>
@@ -62,38 +78,62 @@ function Navbar() {
             >
               Create Account
             </Link>
-          </>
+          </div>
         ) : (
-          <div className="nav-user-actions">
-            {/* Show dashboard link only to administrators */}
-            {user?.role === "admin" && (
-              <NavLink to="/admin" onClick={closeMenu}>
-                Admin Dashboard
-              </NavLink>
-            )}
-
-            <NavLink to="/my-orders" onClick={closeMenu}>
-              My Orders
-            </NavLink>
-
-            <NavLink to="/profile" onClick={closeMenu}>
-              My Profile
-            </NavLink>
-
-            <span className="nav-user-greeting">Hi, {user.name}</span>
-
+          /* Account dropdown for logged-in users */
+          <div className="nav-account">
             <button
               type="button"
-              className="nav-logout-btn"
-              onClick={handleLogout}
+              className="nav-account-btn"
+              onClick={() => setAccountOpen(!accountOpen)}
+              aria-expanded={accountOpen}
+              aria-label="Open account menu"
             >
-              Logout
+              <UserCircle size={21} />
+              <span className="nav-account-name">{user?.name}</span>
+              <ChevronDown size={16} />
             </button>
+
+            {accountOpen && (
+              <div className="nav-account-dropdown">
+                <div className="nav-account-heading">
+                  <strong>{user?.name}</strong>
+                  <span>{user?.email}</span>
+                </div>
+
+                {/* Admin-only dashboard link */}
+                {user?.role === "admin" && (
+                  <NavLink to="/admin" onClick={closeMenu}>
+                    <LayoutDashboard size={17} />
+                    Admin Dashboard
+                  </NavLink>
+                )}
+
+                <NavLink to="/my-orders" onClick={closeMenu}>
+                  <Package size={17} />
+                  My Orders
+                </NavLink>
+
+                <NavLink to="/profile" onClick={closeMenu}>
+                  <User size={17} />
+                  My Profile
+                </NavLink>
+
+                <button
+                  type="button"
+                  className="nav-account-logout"
+                  onClick={handleLogout}
+                >
+                  <LogOut size={17} />
+                  Logout
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>
 
-      {/* Cart and mobile menu */}
+      {/* Cart and mobile navigation controls */}
       <div className="nav-actions">
         <Link
           to="/cart"
@@ -102,6 +142,7 @@ function Navbar() {
           onClick={closeMenu}
         >
           <ShoppingBag size={21} />
+
           {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
         </Link>
 
@@ -110,6 +151,7 @@ function Navbar() {
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
         >
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>

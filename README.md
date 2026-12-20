@@ -1,107 +1,231 @@
-# ☕ Coffee Haven — Responsive Coffee Shop Website
+# ☕ Coffee Haven — Full-Stack Coffee Shop Application
 
-A modern, responsive coffee shop landing page built using HTML5, CSS3 and JavaScript. This project started as a front-end development practice project and evolved into a more interactive website through continuous improvements.
+Coffee Haven is a full-stack coffee shop web application built as part of my Full Stack Web Development learning journey.
 
-## 🌐 Live Demo
-
-[Visit Coffee Haven](https://atharvababar.github.io/Coffee_Haven/)
+The project evolved from a simple responsive landing page into a multi-page application with customer authentication, dynamic menu management, shopping cart, order placement, and an admin dashboard.
 
 ## ✨ Features
 
-- 📱 Responsive design for desktop, tablet and mobile devices
-- 🍔 Responsive hamburger navigation menu
-- 🌙 Dark mode with saved theme preference
-- 📋 Contact form with client-side validation
-- ✨ Scroll reveal animations
-- 🔝 Smooth back-to-top button
-- 🧭 Active navigation while scrolling
-- ☕ Coffee-themed page loading animation
-- 🎨 Interactive buttons and hover effects
-- ⭐ Customer testimonials section
-- 📍 Contact information and social media links
-- Smooth scrolling navigation
+### Customer Features
+- Responsive, multi-page user interface.
+- Dynamic menu fetched from MongoDB.
+- Menu search and category filtering.
+- Persistent shopping cart.
+- Customer registration and login.
+- JWT-based authentication.
+- Checkout and order placement.
+- Guest and authenticated customer checkout.
+- Personal order history.
+- Customer profile management.
+- Password change functionality.
+- Contact form with messages stored in MongoDB.
+
+### Admin Features
+- Admin dashboard with statistics and recent orders.
+- Order management and status updates.
+- Product management (add, edit and delete).
+- Customer message management.
+- Customer management and search.
+- Customer details and order history.
+- Protected admin routes and API endpoints.
 
 ## 🛠️ Built With
 
-- HTML5 — Website structure
-- CSS3 — Styling, Flexbox, responsive design and animations
-- JavaScript — Interactivity and DOM manipulation
-- Git — Version control
-- GitHub — Source code hosting and deployment
-- Google Fonts
-- Font Awesome
+### Frontend
+- React.js
+- Vite
+- React Router DOM
+- JavaScript
+- HTML5
+- CSS3
+- Lucide React
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Tokens (JWT)
+- bcryptjs
+- dotenv
+- CORS
+
+### Development Tools
+- Visual Studio Code
+- Git and GitHub
+- Postman
+- MongoDB Compass
 
 ## 📂 Project Structure
 
 ```text
 Coffee_Haven/
 │
-├── css/
-│   └── style.css
+├── client/                  # React frontend
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
 │
-├── images/
-│   ├── hero-coffee.jpg
-│   ├── about-coffee.jpg
-│   └── customer images
+├── server/                  # Node.js and Express backend
+│   ├── config/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── .env
+│   ├── package.json
+│   └── server.js
 │
-├── js/
-│   └── script.js
-│
-├── index.html
-├── README.md
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
 ## 🚀 Getting Started
 
-To run this project locally:
+Follow these steps to run the project locally.
 
-1. Clone the repository:
+### Prerequisites
 
-   ```bash
-   git clone https://github.com/AtharvaBabar/Coffee_Haven.git
-   ```
+Make sure you have installed:
 
-2. Open the project folder:
+- Node.js and npm
+- MongoDB Community Server
+- Git
 
-   ```bash
-   cd Coffee_Haven
-   ```
+### 1. Clone the Repository
 
-3. Open `index.html` in your browser.
+```bash
+git clone https://github.com/AtharvaBabar/Coffee_Haven.git
+cd Coffee_Haven
+```
 
-You can also open the project using VS Code and the Live Server extension.
+### 2. Set Up the Backend
 
-## 📚 What I Learned
+```bash
+cd server
+npm install
+```
 
-While building this project, I gained practical experience with:
+Create a `.env` file inside the `server` folder:
 
-- Semantic HTML and website structure
-- CSS Flexbox and responsive layouts
-- CSS transitions, transforms and animations
-- JavaScript fundamentals and DOM manipulation
-- Event listeners and event handling
-- Conditional statements and functions
-- Form validation
-- Intersection Observer API
-- Browser Local Storage
-- Git and GitHub workflow
-- Organizing and maintaining a front-end project
+```env
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/coffee_haven
+JWT_SECRET=your_private_random_secret
+CLIENT_URL=http://localhost:5173
+```
+
+Replace the JWT secret with a strong, randomly generated private value. Never commit your `.env` file or share its contents.
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+The backend runs at:
+
+`http://localhost:5000`
+
+### 3. Set Up the Frontend
+
+Open a second terminal:
+
+```bash
+cd client
+npm install
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+Open the local URL shown by Vite, usually:
+
+`http://localhost:5173`
+
+### 4. MongoDB
+
+Make sure your local MongoDB service is running before starting the backend.
+
+The application uses the `coffee_haven` database.
+
+## 🔐 Authentication and Authorization
+
+- Customer passwords are hashed using bcryptjs.
+- JWT is used for authentication.
+- Protected routes restrict access to authenticated users.
+- Admin-only endpoints verify administrator permissions.
+- Customer and administrator functionality is separated.
+
+## 📡 Main API Routes
+
+| Route | Purpose |
+|---|---|
+| `/api/auth` | Registration and login |
+| `/api/users` | Customer profile and password management |
+| `/api/menu` | Menu retrieval |
+| `/api/orders` | Order placement and customer order history |
+| `/api/contact` | Contact form submissions |
+| `/api/admin` | Admin dashboard and management operations |
+
+## 🧠 What I Learned
+
+Through this project, I gained practical experience with:
+
+- Building multi-page applications using React.
+- Managing application state using React Context.
+- Implementing client-side routing.
+- Creating REST APIs using Express.js.
+- Connecting a backend to MongoDB using Mongoose.
+- Designing database models and relationships.
+- Implementing authentication using JWT.
+- Hashing passwords securely with bcryptjs.
+- Building protected customer and admin functionality.
+- Performing CRUD operations.
+- Handling API requests and errors.
+- Testing APIs using Postman.
+- Using Git branches and commits to manage development.
 
 ## 🔮 Future Improvements
 
-This version represents the completion of my current front-end development goals for Coffee Haven. Further improvements may be introduced as I learn more about web development.
+Potential future enhancements include:
 
-## 📝 Note
-
-The contact form currently performs client-side validation only. It does not send or store messages because a backend service has not yet been integrated.
+- Online payment gateway integration.
+- Email notifications for orders.
+- Improved automated testing.
+- Production deployment.
+- Additional performance and security improvements.
 
 ## 👨‍💻 Author
 
 **Atharva Babar**
 
-- GitHub: [AtharvaBabar](https://github.com/AtharvaBabar)
+- GitHub: https://github.com/AtharvaBabar
+
+## 📝 Project History
+
+Coffee Haven has evolved through multiple versions:
+
+- **v1.0:** Initial responsive coffee shop landing page.
+- **v2.0:** Improved frontend with dark mode, animations, form validation and additional interactions.
+- **v3.0:** Full-stack MERN application with customer authentication, dynamic menu, ordering system and admin dashboard.
+
+[View the v2.0 Live Demo](https://atharvababar.github.io/Coffee_Haven/)
+
+*Note: The live demo above represents the earlier static v2.0 version, not the full-stack v3.0 application.*
 
 ---
 
-Built as part of my Full Stack Web Development learning journey. Always learning, building and improving!
+Built with curiosity, consistency and a passion for learning web development.

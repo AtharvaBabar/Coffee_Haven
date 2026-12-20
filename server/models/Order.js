@@ -1,7 +1,7 @@
 
 const mongoose = require("mongoose");
 
-// Individual products included in an order
+// Individual products included in an order.
 const orderItemSchema = new mongoose.Schema({
     productId: {
         type: mongoose.Schema.Types.ObjectId,
@@ -11,19 +11,27 @@ const orderItemSchema = new mongoose.Schema({
     name: {
         type: String,
         required: true,
+        trim: true,
+        maxlength: 150,
     },
     price: {
         type: Number,
         required: true,
+        min: 0,
     },
     quantity: {
         type: Number,
         required: true,
         min: 1,
+        max: 100,
+        validate: {
+            validator: Number.isInteger,
+            message: "Quantity must be a whole number.",
+        },
     },
 });
 
-// Main order schema
+// Main order schema.
 const orderSchema = new mongoose.Schema(
     {
         // Optional: links an order to a registered customer.
@@ -38,26 +46,34 @@ const orderSchema = new mongoose.Schema(
             type: String,
             required: true,
             trim: true,
+            maxlength: 100,
         },
         customerEmail: {
             type: String,
             required: true,
             trim: true,
             lowercase: true,
+            maxlength: 254,
         },
         customerPhone: {
             type: String,
             required: true,
             trim: true,
+            maxlength: 20,
         },
         customerAddress: {
             type: String,
             required: true,
             trim: true,
+            maxlength: 500,
         },
         items: {
             type: [orderItemSchema],
             required: true,
+            validate: {
+                validator: (items) => items.length > 0,
+                message: "An order must contain at least one product.",
+            },
         },
         totalAmount: {
             type: Number,
@@ -80,6 +96,7 @@ const orderSchema = new mongoose.Schema(
     { timestamps: true }
 );
 
+// Create and export the Order model.
 const Order = mongoose.model("Order", orderSchema);
 
 module.exports = Order;

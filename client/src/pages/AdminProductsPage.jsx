@@ -210,6 +210,7 @@ function AdminProductsPage() {
 
         <div className="admin-products-actions">
           <button
+            type="button"
             className="admin-refresh-btn"
             onClick={fetchProducts}
             disabled={isLoading}
@@ -219,6 +220,7 @@ function AdminProductsPage() {
           </button>
 
           <button
+            type="button"
             className="admin-add-product-btn"
             onClick={() => {
               closeForm();
@@ -266,6 +268,7 @@ function AdminProductsPage() {
                   value={formData.name}
                   onChange={handleInputChange}
                   placeholder="e.g. Vanilla Latte"
+                  maxLength={100}
                   required
                 />
               </div>
@@ -308,6 +311,7 @@ function AdminProductsPage() {
                   value={formData.image}
                   onChange={handleInputChange}
                   placeholder="https://example.com/coffee.jpg"
+                  maxLength={500}
                   required
                 />
               </div>
@@ -321,6 +325,7 @@ function AdminProductsPage() {
                   onChange={handleInputChange}
                   placeholder="Describe the coffee product..."
                   rows="4"
+                  maxLength={500}
                   required
                 />
               </div>
@@ -387,7 +392,7 @@ function AdminProductsPage() {
                       <span>{product.category}</span>
 
                       <strong className="admin-product-price">
-                        ₹{product.price}
+                        ₹{Number(product.price).toLocaleString("en-IN")}
                       </strong>
                     </div>
                   </div>

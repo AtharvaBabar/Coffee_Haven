@@ -199,7 +199,9 @@ function AdminOrdersPage() {
               <div className="admin-order-bottom">
                 <div className="admin-order-total">
                   <span>Total Amount:</span>
-                  <strong>₹{order.totalAmount.toLocaleString("en-IN")}</strong>
+                  <strong>
+                    ₹{Number(order.totalAmount).toLocaleString("en-IN")}
+                  </strong>
                 </div>
 
                 <label className="admin-status-control">

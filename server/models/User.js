@@ -1,13 +1,14 @@
 
 const mongoose = require("mongoose");
 
-// User schema for customer registration and authentication
+// User schema for customer registration and authentication.
 const userSchema = new mongoose.Schema(
     {
         name: {
             type: String,
             required: true,
             trim: true,
+            maxlength: 100,
         },
 
         email: {
@@ -16,15 +17,21 @@ const userSchema = new mongoose.Schema(
             unique: true,
             lowercase: true,
             trim: true,
+            maxlength: 254,
+            match: [
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                "Please enter a valid email address.",
+            ],
         },
 
         password: {
             type: String,
             required: true,
             minlength: 8,
+            maxlength: 128,
         },
 
-        // Customer or administrator account
+        // Customer or administrator account.
         role: {
             type: String,
             enum: ["customer", "admin"],
@@ -34,6 +41,7 @@ const userSchema = new mongoose.Schema(
     { timestamps: true }
 );
 
+// Create and export the User model.
 const User = mongoose.model("User", userSchema);
 
 module.exports = User;

@@ -1,11 +1,17 @@
 
 const express = require("express");
 const mongoose = require("mongoose");
+
 const Order = require("../models/Order");
 const Menu = require("../models/Menu");
+
 const { protect, optionalAuth } = require("../middleware/authMiddleware");
 
 const router = express.Router();
+
+// ========================================
+// CREATE CUSTOMER ORDER
+// ========================================
 
 // Create an order for either a guest or a logged-in customer
 router.post("/", optionalAuth, async (req, res) => {
@@ -18,13 +24,16 @@ router.post("/", optionalAuth, async (req, res) => {
             items,
         } = req.body;
 
-        // Validate customer information
+        // Validate and normalize customer information
         if (
-            !customerName ||
-            !customerEmail ||
-            !customerPhone ||
-            !customerAddress ||
-            !items ||
+            typeof customerName !== "string" ||
+            !customerName.trim() ||
+            typeof customerEmail !== "string" ||
+            !customerEmail.trim() ||
+            typeof customerPhone !== "string" ||
+            !customerPhone.trim() ||
+            typeof customerAddress !== "string" ||
+            !customerAddress.trim() ||
             !Array.isArray(items) ||
             items.length === 0
         ) {
@@ -34,21 +43,73 @@ router.post("/", optionalAuth, async (req, res) => {
             });
         }
 
+        const normalizedName = customerName.trim();
+        const normalizedEmail = customerEmail.trim().toLowerCase();
+        const normalizedPhone = customerPhone.trim();
+        const normalizedAddress = customerAddress.trim();
+
+        // Basic email format validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(normalizedEmail)) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide a valid email address.",
+            });
+        }
+
+        // Prevent excessively long customer information
+        if (
+            normalizedName.length > 100 ||
+            normalizedEmail.length > 254 ||
+            normalizedPhone.length > 20 ||
+            normalizedAddress.length > 500
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Some customer details exceed the allowed length.",
+            });
+        }
+
+        // Limit the number of products in a single order
+        if (items.length > 50) {
+            return res.status(400).json({
+                success: false,
+                message: "An order cannot contain more than 50 items.",
+            });
+        }
+
         let calculatedTotal = 0;
         const verifiedItems = [];
+        const usedProductIds = new Set();
 
         // Verify products and calculate prices using database values
         for (const item of items) {
             if (
+                !item ||
+                typeof item !== "object" ||
                 !mongoose.Types.ObjectId.isValid(item.productId) ||
-                !Number.isInteger(Number(item.quantity)) ||
-                Number(item.quantity) < 1
+                !Number.isSafeInteger(item.quantity) ||
+                item.quantity < 1 ||
+                item.quantity > 100
             ) {
                 return res.status(400).json({
                     success: false,
                     message: "Invalid product or quantity.",
                 });
             }
+
+            // Prevent duplicate product entries in one order
+            const productId = item.productId.toString();
+
+            if (usedProductIds.has(productId)) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Duplicate products are not allowed in an order.",
+                });
+            }
+
+            usedProductIds.add(productId);
 
             const product = await Menu.findById(item.productId);
 
@@ -63,19 +124,27 @@ router.post("/", optionalAuth, async (req, res) => {
                 productId: product._id,
                 name: product.name,
                 price: product.price,
-                quantity: Number(item.quantity),
+                quantity: item.quantity,
             });
 
-            calculatedTotal += product.price * Number(item.quantity);
+            calculatedTotal += product.price * item.quantity;
+        }
+
+        // Ensure the calculated order total is a valid number
+        if (!Number.isFinite(calculatedTotal)) {
+            return res.status(400).json({
+                success: false,
+                message: "Unable to calculate the order total.",
+            });
         }
 
         // Link the order to the logged-in customer when available
         const order = await Order.create({
             user: req.user ? req.user.userId : null,
-            customerName,
-            customerEmail,
-            customerPhone,
-            customerAddress,
+            customerName: normalizedName,
+            customerEmail: normalizedEmail,
+            customerPhone: normalizedPhone,
+            customerAddress: normalizedAddress,
             items: verifiedItems,
             totalAmount: calculatedTotal,
         });
@@ -94,6 +163,10 @@ router.post("/", optionalAuth, async (req, res) => {
         });
     }
 });
+
+// ========================================
+// CUSTOMER ORDER HISTORY
+// ========================================
 
 // Get orders belonging to the logged-in customer
 router.get("/my-orders", protect, async (req, res) => {

@@ -1,13 +1,22 @@
 
+// ========================================
+// IMPORTS
+// ========================================
+
 const mongoose = require("mongoose");
 
-// Define the structure of a contact message.
+// ========================================
+// CONTACT SCHEMA
+// ========================================
+
+// Define the structure and validation rules for contact messages.
 const contactSchema = new mongoose.Schema(
     {
         name: {
             type: String,
             required: true,
             trim: true,
+            maxlength: 100,
         },
 
         email: {
@@ -15,18 +24,25 @@ const contactSchema = new mongoose.Schema(
             required: true,
             trim: true,
             lowercase: true,
+            maxlength: 254,
+            match: [
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                "Please provide a valid email address.",
+            ],
         },
 
         subject: {
             type: String,
             required: true,
             trim: true,
+            maxlength: 150,
         },
 
         message: {
             type: String,
             required: true,
             trim: true,
+            maxlength: 2000,
         },
 
         // Track whether the admin has read this message.
@@ -40,6 +56,10 @@ const contactSchema = new mongoose.Schema(
         timestamps: true,
     }
 );
+
+// ========================================
+// CONTACT MODEL
+// ========================================
 
 // Create and export the Contact model.
 const Contact = mongoose.model("Contact", contactSchema);

@@ -1,5 +1,10 @@
 
+// ========================================
+// IMPORTS AND CONFIGURATION
+// ========================================
+
 const express = require("express");
+const mongoose = require("mongoose");
 
 const User = require("../models/User");
 const Menu = require("../models/Menu");
@@ -14,7 +19,7 @@ const router = express.Router();
 // ADMIN ORDER MANAGEMENT
 // ========================================
 
-// Get all customer orders (admin only)
+// Get all customer orders (admin only).
 router.get("/orders", protect, adminOnly, async (req, res) => {
     try {
         const orders = await Order.find()
@@ -36,12 +41,19 @@ router.get("/orders", protect, adminOnly, async (req, res) => {
     }
 });
 
-// Update an order's status (admin only)
+// Update an order's status (admin only).
 router.put("/orders/:id/status", protect, adminOnly, async (req, res) => {
     try {
+        // Validate the order ID before querying MongoDB.
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid order ID.",
+            });
+        }
+
         const { status } = req.body;
 
-        // Only allow valid order statuses
         const allowedStatuses = [
             "Pending",
             "Confirmed",
@@ -89,7 +101,7 @@ router.put("/orders/:id/status", protect, adminOnly, async (req, res) => {
 // ADMIN PRODUCT MANAGEMENT
 // ========================================
 
-// Get all products for admin management
+// Get all products for admin management.
 router.get("/products", protect, adminOnly, async (req, res) => {
     try {
         const products = await Menu.find().sort({ createdAt: -1 });
@@ -109,31 +121,58 @@ router.get("/products", protect, adminOnly, async (req, res) => {
     }
 });
 
-// Add a new menu product
+// Add a new menu product.
 router.post("/products", protect, adminOnly, async (req, res) => {
     try {
         const { name, description, price, category, image } = req.body;
 
+        // Validate required fields and their data types.
         if (
-            !name?.trim() ||
-            !description?.trim() ||
-            price === undefined ||
-            !category ||
-            !image?.trim()
+            typeof name !== "string" ||
+            typeof description !== "string" ||
+            typeof category !== "string" ||
+            typeof image !== "string" ||
+            price === undefined
         ) {
             return res.status(400).json({
                 success: false,
-                message: "Please provide all product details.",
+                message: "Please provide valid product details.",
             });
         }
 
-        if (!Number.isFinite(Number(price)) || Number(price) < 0) {
+        const trimmedName = name.trim();
+        const trimmedDescription = description.trim();
+        const trimmedImage = image.trim();
+
+        // Validate text fields and their maximum lengths.
+        if (
+            !trimmedName ||
+            trimmedName.length > 100 ||
+            !trimmedDescription ||
+            trimmedDescription.length > 500 ||
+            !trimmedImage ||
+            trimmedImage.length > 500
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Product details are missing or exceed the allowed length.",
+            });
+        }
+
+        // Validate the product price.
+        if (
+            (typeof price !== "number" && typeof price !== "string") ||
+            (typeof price === "string" && !price.trim()) ||
+            !Number.isFinite(Number(price)) ||
+            Number(price) < 0
+        ) {
             return res.status(400).json({
                 success: false,
                 message: "Please provide a valid product price.",
             });
         }
 
+        // Only allow supported menu categories.
         if (!["Hot Coffee", "Cold Coffee"].includes(category)) {
             return res.status(400).json({
                 success: false,
@@ -142,11 +181,11 @@ router.post("/products", protect, adminOnly, async (req, res) => {
         }
 
         const product = await Menu.create({
-            name: name.trim(),
-            description: description.trim(),
+            name: trimmedName,
+            description: trimmedDescription,
             price: Number(price),
             category,
-            image: image.trim(),
+            image: trimmedImage,
         });
 
         return res.status(201).json({
@@ -164,31 +203,66 @@ router.post("/products", protect, adminOnly, async (req, res) => {
     }
 });
 
-// Update an existing menu product
+// Update an existing menu product.
 router.put("/products/:id", protect, adminOnly, async (req, res) => {
     try {
-        const { name, description, price, category, image } = req.body;
-
-        if (
-            !name?.trim() ||
-            !description?.trim() ||
-            price === undefined ||
-            !category ||
-            !image?.trim()
-        ) {
+        // Validate the product ID before querying MongoDB.
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({
                 success: false,
-                message: "Please provide all product details.",
+                message: "Invalid product ID.",
             });
         }
 
-        if (!Number.isFinite(Number(price)) || Number(price) < 0) {
+        const { name, description, price, category, image } = req.body;
+
+        // Validate required fields and their data types.
+        if (
+            typeof name !== "string" ||
+            typeof description !== "string" ||
+            typeof category !== "string" ||
+            typeof image !== "string" ||
+            price === undefined
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide valid product details.",
+            });
+        }
+
+        const trimmedName = name.trim();
+        const trimmedDescription = description.trim();
+        const trimmedImage = image.trim();
+
+        // Validate text fields and their maximum lengths.
+        if (
+            !trimmedName ||
+            trimmedName.length > 100 ||
+            !trimmedDescription ||
+            trimmedDescription.length > 500 ||
+            !trimmedImage ||
+            trimmedImage.length > 500
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Product details are missing or exceed the allowed length.",
+            });
+        }
+
+        // Validate the product price.
+        if (
+            (typeof price !== "number" && typeof price !== "string") ||
+            (typeof price === "string" && !price.trim()) ||
+            !Number.isFinite(Number(price)) ||
+            Number(price) < 0
+        ) {
             return res.status(400).json({
                 success: false,
                 message: "Please provide a valid product price.",
             });
         }
 
+        // Only allow supported menu categories.
         if (!["Hot Coffee", "Cold Coffee"].includes(category)) {
             return res.status(400).json({
                 success: false,
@@ -199,11 +273,11 @@ router.put("/products/:id", protect, adminOnly, async (req, res) => {
         const product = await Menu.findByIdAndUpdate(
             req.params.id,
             {
-                name: name.trim(),
-                description: description.trim(),
+                name: trimmedName,
+                description: trimmedDescription,
                 price: Number(price),
                 category,
-                image: image.trim(),
+                image: trimmedImage,
             },
             { new: true, runValidators: true }
         );
@@ -230,9 +304,17 @@ router.put("/products/:id", protect, adminOnly, async (req, res) => {
     }
 });
 
-// Delete a menu product
+// Delete a menu product.
 router.delete("/products/:id", protect, adminOnly, async (req, res) => {
     try {
+        // Validate the product ID before querying MongoDB.
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid product ID.",
+            });
+        }
+
         const product = await Menu.findByIdAndDelete(req.params.id);
 
         if (!product) {
@@ -260,7 +342,7 @@ router.delete("/products/:id", protect, adminOnly, async (req, res) => {
 // ADMIN CUSTOMER MESSAGE MANAGEMENT
 // ========================================
 
-// Get all customer contact messages
+// Get all customer contact messages.
 router.get("/messages", protect, adminOnly, async (req, res) => {
     try {
         const messages = await Contact.find().sort({ createdAt: -1 });
@@ -280,9 +362,17 @@ router.get("/messages", protect, adminOnly, async (req, res) => {
     }
 });
 
-// Update a message's read status
+// Update a message's read status.
 router.put("/messages/:id/read", protect, adminOnly, async (req, res) => {
     try {
+        // Validate the message ID before querying MongoDB.
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid message ID.",
+            });
+        }
+
         const { isRead } = req.body;
 
         if (typeof isRead !== "boolean") {
@@ -320,9 +410,17 @@ router.put("/messages/:id/read", protect, adminOnly, async (req, res) => {
     }
 });
 
-// Delete a customer contact message
+// Delete a customer contact message.
 router.delete("/messages/:id", protect, adminOnly, async (req, res) => {
     try {
+        // Validate the message ID before querying MongoDB.
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid message ID.",
+            });
+        }
+
         const message = await Contact.findByIdAndDelete(req.params.id);
 
         if (!message) {
@@ -346,20 +444,31 @@ router.delete("/messages/:id", protect, adminOnly, async (req, res) => {
     }
 });
 
-
 // ========================================
 // ADMIN CUSTOMER MANAGEMENT
 // ========================================
 
-// Get all registered customers with their order counts
+// Get all registered customers with order counts and spending.
 router.get("/customers", protect, adminOnly, async (req, res) => {
     try {
+        // Validate the optional customer search query.
+        if (
+            req.query.search !== undefined &&
+            (typeof req.query.search !== "string" ||
+                req.query.search.length > 100)
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid customer search query.",
+            });
+        }
+
         const search = req.query.search?.trim();
 
-        // Only retrieve customer accounts, not admin accounts
+        // Only retrieve customer accounts, not admin accounts.
         const filter = { role: "customer" };
 
-        // Search customers by name or email
+        // Search customers by name or email.
         if (search) {
             const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -369,14 +478,15 @@ router.get("/customers", protect, adminOnly, async (req, res) => {
             ];
         }
 
+        // Fetch matching customers, newest first.
         const customers = await User.find(filter)
             .select("name email createdAt")
             .sort({ createdAt: -1 })
             .lean();
 
-        // Get order counts and spending for each registered customer
         const customerIds = customers.map((customer) => customer._id);
 
+        // Calculate order count and spending for each customer.
         const orderStats = await Order.aggregate([
             {
                 $match: {
@@ -400,7 +510,7 @@ router.get("/customers", protect, adminOnly, async (req, res) => {
             },
         ]);
 
-        // Attach order statistics to each customer
+        // Map order statistics to their corresponding customers.
         const statsMap = new Map(
             orderStats.map((stat) => [stat._id.toString(), stat])
         );
@@ -430,18 +540,17 @@ router.get("/customers", protect, adminOnly, async (req, res) => {
     }
 });
 
-// Get an individual customer's details and order history
+// Get an individual customer's details and order history.
 router.get("/customers/:id", protect, adminOnly, async (req, res) => {
     try {
-        // Validate the customer ID
-        if (!require("mongoose").Types.ObjectId.isValid(req.params.id)) {
+        // Validate the customer ID before querying MongoDB.
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({
                 success: false,
                 message: "Invalid customer ID.",
             });
         }
 
-        // Find only registered customer accounts
         const customer = await User.findOne({
             _id: req.params.id,
             role: "customer",
@@ -454,7 +563,6 @@ router.get("/customers/:id", protect, adminOnly, async (req, res) => {
             });
         }
 
-        // Find all orders associated with this customer
         const orders = await Order.find({ user: customer._id })
             .sort({ createdAt: -1 });
 
@@ -478,21 +586,18 @@ router.get("/customers/:id", protect, adminOnly, async (req, res) => {
 // ADMIN DASHBOARD STATISTICS
 // ========================================
 
-// Get dashboard statistics (admin only)
+// Get dashboard statistics (admin only).
 router.get("/stats", protect, adminOnly, async (req, res) => {
     try {
-        // Count all registered customers
         const totalCustomers = await User.countDocuments({
             role: "customer",
         });
 
-        // Count all menu products
         const totalProducts = await Menu.countDocuments();
 
-        // Count all orders
         const totalOrders = await Order.countDocuments();
 
-        // Calculate revenue, excluding cancelled orders
+        // Exclude cancelled orders from the revenue calculation.
         const revenueResult = await Order.aggregate([
             {
                 $match: {
@@ -529,5 +634,9 @@ router.get("/stats", protect, adminOnly, async (req, res) => {
         });
     }
 });
+
+// ========================================
+// EXPORT ROUTER
+// ========================================
 
 module.exports = router;

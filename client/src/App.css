@@ -5166,3 +5166,530 @@
     justify-self: start;
   }
 }
+
+/* ========================================
+   COFFEE HAVEN - REFINED NAVBAR
+======================================== */
+
+/* Main navbar */
+.navbar {
+  position: relative;
+  z-index: 1000;
+  width: 100%;
+  min-height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-background);
+  border-bottom: 1px solid #eae1d6;
+}
+
+/* Logo */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-primary-dark);
+}
+
+.nav-logo-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.nav-logo-text {
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.nav-logo-text strong {
+  font-weight: 700;
+}
+
+/* Main navigation links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links > a {
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+.nav-links > a:hover,
+.nav-links > a.active {
+  color: var(--color-primary);
+}
+
+/* Guest account actions */
+.nav-guest-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-guest-actions > a {
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-guest-actions > a:hover {
+  color: var(--color-primary);
+}
+
+.nav-register-link {
+  padding: 11px 17px;
+  border-radius: 7px;
+  background: var(--color-primary-dark);
+  color: #fff !important;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.nav-register-link:hover {
+  background: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+/* Logged-in account dropdown */
+.nav-account {
+  position: relative;
+}
+
+.nav-account-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 1px solid #e5ddd3;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-primary-dark);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.nav-account-btn:hover {
+  background: var(--color-surface);
+}
+
+.nav-account-dropdown {
+  position: absolute;
+  top: calc(100% + 13px);
+  right: 0;
+  width: 235px;
+  padding: 9px;
+  border: 1px solid #e9e0d6;
+  border-radius: 10px;
+  background: var(--color-background);
+  box-shadow: 0 12px 30px rgba(48, 35, 29, 0.13);
+}
+
+.nav-account-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.nav-account-heading strong {
+  color: var(--color-primary-dark);
+  font-size: 14px;
+}
+
+.nav-account-heading span {
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-account-dropdown > a,
+.nav-account-logout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.nav-account-dropdown > a:hover,
+.nav-account-dropdown > a.active,
+.nav-account-logout:hover {
+  background: var(--color-surface);
+  color: var(--color-primary-dark);
+}
+
+.nav-account-logout {
+  border-top: 1px solid #eee6dd;
+  border-radius: 0 0 6px 6px;
+  color: #a34b3d;
+}
+
+/* Cart and mobile controls */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.nav-cart {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary-dark);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -9px;
+  right: -10px;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border-radius: 50px;
+  background: var(--color-accent);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.mobile-menu-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(112, 69, 46, 0.2);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-primary-dark);
+  cursor: pointer;
+}
+
+/* Tablet and mobile navigation */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    min-height: 76px;
+  }
+
+  .nav-logo-text {
+    font-size: 21px;
+  }
+
+  .nav-logo-icon {
+    width: 37px;
+    height: 37px;
+  }
+
+  .nav-actions {
+    gap: 15px;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: calc(100vh - 76px);
+    overflow-y: auto;
+    padding: 12px 5% 22px;
+    border-bottom: 1px solid #e5ddd3;
+    background: var(--color-background);
+    box-shadow: 0 12px 20px rgba(48, 35, 29, 0.08);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links > a {
+    width: 100%;
+    padding: 13px 5px;
+  }
+
+  .nav-guest-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px 5px;
+  }
+
+  .nav-register-link {
+    width: fit-content;
+  }
+
+  .nav-account {
+    width: 100%;
+    padding: 8px 5px;
+  }
+
+  .nav-account-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-account-dropdown {
+    position: static;
+    width: 100%;
+    margin-top: 10px;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-logo-text {
+    font-size: 19px;
+  }
+
+  .nav-actions {
+    gap: 11px;
+  }
+}
+
+/* ========================================
+   COFFEE HAVEN - INITIAL LOADING SCREEN
+======================================== */
+
+.initial-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-background);
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Animated coffee cup */
+.loader-coffee {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  color: var(--color-primary);
+  animation: cup-float 2s ease-in-out infinite;
+}
+
+/* Rising coffee steam */
+.coffee-steam {
+  position: absolute;
+  top: -17px;
+  width: 3px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  opacity: 0;
+  animation: steam-rise 1.8s ease-in-out infinite;
+}
+
+.steam-one {
+  left: 40%;
+}
+
+.steam-two {
+  left: 50%;
+  animation-delay: 0.4s;
+}
+
+.steam-three {
+  left: 60%;
+  animation-delay: 0.8s;
+}
+
+/* Brand name */
+.loader-logo {
+  margin: 0;
+  color: var(--color-primary-dark);
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+
+.loader-logo strong {
+  font-weight: 700;
+}
+
+/* Loading message */
+.loader-message {
+  margin: 12px 0 24px;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 1.2px;
+}
+
+/* Loading progress bar */
+.loader-progress {
+  width: 145px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+
+.loader-progress span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+  animation: loader-progress 1.2s ease-in-out infinite;
+}
+
+/* Animation keyframes */
+@keyframes cup-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes steam-rise {
+  0% {
+    transform: translateY(8px) scaleY(0.5);
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(-12px) scaleY(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes loader-progress {
+  0% {
+    transform: translateX(-110%);
+  }
+
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+/* ========================================
+   SMOOTH LOADER EXIT AND APP ENTRANCE
+======================================== */
+
+/* Loading screen fades out in 0.5 seconds */
+.loader-exit {
+  animation: loader-fade-out 0.4s ease-in-out forwards;
+  pointer-events: none;
+}
+
+@keyframes loader-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Keep application hidden until entrance begins */
+.app-content {
+  opacity: 0;
+}
+
+/* Website fades in over 0.5 seconds */
+.app-content-visible {
+  animation: app-fade-in 0.4s ease-out forwards;
+}
+
+@keyframes app-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .loader-coffee,
+  .coffee-steam,
+  .loader-progress span {
+    animation: none;
+  }
+
+  .loader-exit,
+  .app-content-visible {
+    animation-duration: 0.01ms;
+  }
+}
