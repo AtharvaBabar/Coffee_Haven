@@ -8,6 +8,7 @@ import {
   CalendarDays,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import API_BASE_URL from "../config/api";
 
 function AdminMessagesPage() {
   const { token } = useAuth();
@@ -24,7 +25,7 @@ function AdminMessagesPage() {
       setIsLoading(true);
       setError("");
 
-      const response = await fetch("http://localhost:5000/api/admin/messages", {
+      const response = await fetch(`${API_BASE_URL}/admin/messages`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -36,7 +37,8 @@ function AdminMessagesPage() {
         throw new Error(data.message || "Failed to fetch messages.");
       }
 
-      setMessages(data.messages || []);
+      // Ensure the API response contains a valid messages array.
+      setMessages(Array.isArray(data.messages) ? data.messages : []);
     } catch (err) {
       setError(err.message || "Something went wrong.");
     } finally {
@@ -61,7 +63,7 @@ function AdminMessagesPage() {
       setError("");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/messages/${message._id}/read`,
+        `${API_BASE_URL}/admin/messages/${message._id}/read`,
         {
           method: "PUT",
           headers: {
@@ -106,7 +108,7 @@ function AdminMessagesPage() {
       setError("");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/messages/${message._id}`,
+        `${API_BASE_URL}/admin/messages/${message._id}`,
         {
           method: "DELETE",
           headers: {

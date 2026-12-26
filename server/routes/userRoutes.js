@@ -1,8 +1,4 @@
 
-// ========================================
-// IMPORTS AND CONFIGURATION
-// ========================================
-
 const express = require("express");
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
@@ -32,7 +28,6 @@ const isValidUserId = (userId) =>
 // Get the logged-in customer's profile.
 router.get("/profile", protect, async (req, res) => {
     try {
-        // Validate the authenticated user's ID.
         if (!isValidUserId(req.user.userId)) {
             return res.status(400).json({
                 success: false,
@@ -67,7 +62,6 @@ router.get("/profile", protect, async (req, res) => {
 // Update the customer's name and email.
 router.put("/profile", protect, async (req, res) => {
     try {
-        // Validate the authenticated user's ID.
         if (!isValidUserId(req.user.userId)) {
             return res.status(400).json({
                 success: false,
@@ -188,7 +182,6 @@ router.put("/profile", protect, async (req, res) => {
 // Change the customer's password.
 router.put("/change-password", protect, async (req, res) => {
     try {
-        // Validate the authenticated user's ID.
         if (!isValidUserId(req.user.userId)) {
             return res.status(400).json({
                 success: false,
@@ -262,11 +255,15 @@ router.put("/change-password", protect, async (req, res) => {
 
         // Hash the new password before saving it.
         user.password = await bcrypt.hash(newPassword, 12);
+
+        // Invalidate all previously issued authentication tokens.
+        user.tokenVersion = (user.tokenVersion ?? 0) + 1;
+
         await user.save();
 
         return res.status(200).json({
             success: true,
-            message: "Password changed successfully!",
+            message: "Password changed successfully! Please log in again.",
         });
     } catch (error) {
         console.error("Password change error:", error.message);

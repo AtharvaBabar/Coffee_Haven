@@ -78,15 +78,15 @@ function App() {
   // Show the splash screen only on the initial application mount.
   useEffect(() => {
     // Begin the transition after 0.8 seconds.
-const fadeTimer = setTimeout(() => {
-  setFadeLoader(true);
-  setShowApp(true);
-}, 800);
+    const fadeTimer = setTimeout(() => {
+      setFadeLoader(true);
+      setShowApp(true);
+    }, 800);
 
-// Remove the loader after 1.2 seconds.
-const removeTimer = setTimeout(() => {
-  setShowLoader(false);
-}, 1200);
+    // Remove the loader after 1.2 seconds.
+    const removeTimer = setTimeout(() => {
+      setShowLoader(false);
+    }, 1200);
 
     return () => {
       clearTimeout(fadeTimer);
@@ -95,7 +95,7 @@ const removeTimer = setTimeout(() => {
   }, []);
 
   return (
-    <>
+    <BrowserRouter>
       {/* Initial branded loading animation */}
       {showLoader && (
         <div className={fadeLoader ? "loader-exit" : ""}>
@@ -105,80 +105,78 @@ const removeTimer = setTimeout(() => {
 
       {/* Main application entrance animation */}
       <div className={`app-content ${showApp ? "app-content-visible" : ""}`}>
-        <BrowserRouter>
-          <ScrollToTop />
+        <ScrollToTop />
 
-          <Navbar />
+        <Navbar />
 
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/menu" element={<MenuPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/contact" element={<ContactPage />} />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/menu" element={<MenuPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
 
-            <Route path="/cart" element={<CartPage />} />
-            <Route path="/checkout" element={<CheckoutPage />} />
-            <Route path="/order-success" element={<OrderSuccessPage />} />
+          <Route path="/cart" element={<CartPage />} />
+          <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/order-success" element={<OrderSuccessPage />} />
 
-            <Route path="/register" element={<RegisterPage />} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/my-orders" element={<MyOrdersPage />} />
-            <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/my-orders" element={<MyOrdersPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
 
-            {/* Protected admin pages */}
-            <Route
-              path="/admin"
-              element={
-                <AdminRoute>
-                  <AdminDashboardPage />
-                </AdminRoute>
-              }
-            />
+          {/* Protected admin pages */}
+          <Route
+            path="/admin"
+            element={
+              <AdminRoute>
+                <AdminDashboardPage />
+              </AdminRoute>
+            }
+          />
 
-            <Route
-              path="/admin/orders"
-              element={
-                <AdminRoute>
-                  <AdminOrdersPage />
-                </AdminRoute>
-              }
-            />
+          <Route
+            path="/admin/orders"
+            element={
+              <AdminRoute>
+                <AdminOrdersPage />
+              </AdminRoute>
+            }
+          />
 
-            <Route
-              path="/admin/products"
-              element={
-                <AdminRoute>
-                  <AdminProductsPage />
-                </AdminRoute>
-              }
-            />
+          <Route
+            path="/admin/products"
+            element={
+              <AdminRoute>
+                <AdminProductsPage />
+              </AdminRoute>
+            }
+          />
 
-            <Route
-              path="/admin/messages"
-              element={
-                <AdminRoute>
-                  <AdminMessagesPage />
-                </AdminRoute>
-              }
-            />
+          <Route
+            path="/admin/messages"
+            element={
+              <AdminRoute>
+                <AdminMessagesPage />
+              </AdminRoute>
+            }
+          />
 
-            <Route
-              path="/admin/customers"
-              element={
-                <AdminRoute>
-                  <AdminCustomersPage />
-                </AdminRoute>
-              }
-            />
-          </Routes>
+          <Route
+            path="/admin/customers"
+            element={
+              <AdminRoute>
+                <AdminCustomersPage />
+              </AdminRoute>
+            }
+          />
+        </Routes>
 
-          <Footer />
-
-          {/* Floating Back to Top button */}
-          <BackToTop />
-        </BrowserRouter>
+        <Footer />
       </div>
-    </>
+
+      {/* Floating button outside the animated application wrapper */}
+      <BackToTop />
+    </BrowserRouter>
   );
 }
 

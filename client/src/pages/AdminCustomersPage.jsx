@@ -12,6 +12,7 @@ import {
   Mail,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import API_BASE_URL from "../config/api";
 
 function AdminCustomersPage() {
   const { token } = useAuth();
@@ -38,7 +39,7 @@ function AdminCustomersPage() {
           : "";
 
         const response = await fetch(
-          `http://localhost:5000/api/admin/customers${query}`,
+          `${API_BASE_URL}/admin/customers${query}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -52,7 +53,8 @@ function AdminCustomersPage() {
           throw new Error(data.message || "Unable to fetch customers.");
         }
 
-        setCustomers(data.customers || []);
+        // Ensure the API response contains a valid customers array.
+        setCustomers(Array.isArray(data.customers) ? data.customers : []);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -86,7 +88,7 @@ function AdminCustomersPage() {
       setCustomerOrders([]);
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/customers/${customerId}`,
+        `${API_BASE_URL}/admin/customers/${customerId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -101,7 +103,8 @@ function AdminCustomersPage() {
       }
 
       setSelectedCustomer(data.customer);
-      setCustomerOrders(data.orders || []);
+      // Ensure the API response contains a valid orders array.
+      setCustomerOrders(Array.isArray(data.orders) ? data.orders : []);
     } catch (err) {
       setDetailsError(err.message);
     } finally {

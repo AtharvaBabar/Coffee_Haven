@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Coffee, ShoppingBag, Search, Minus, Plus } from "lucide-react";
 import { useCart } from "../context/CartContext";
+import API_BASE_URL from "../config/api";
 
 function MenuPage() {
   const [menuItems, setMenuItems] = useState([]);
@@ -16,7 +17,7 @@ function MenuPage() {
   useEffect(() => {
     const fetchMenuItems = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/menu");
+        const response = await fetch(`${API_BASE_URL}/menu`);
         const result = await response.json();
 
         if (!response.ok || !result.success) {

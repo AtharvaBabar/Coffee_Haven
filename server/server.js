@@ -1,6 +1,7 @@
 
 const express = require("express");
 const cors = require("cors");
+const { rateLimit } = require("express-rate-limit");
 require("dotenv").config();
 
 // Import the MongoDB connection function.
@@ -20,6 +21,40 @@ const app = express();
 // Read the port from environment variables.
 const PORT = process.env.PORT || 5000;
 
+// Configure rate limiting for sensitive endpoints.
+const authLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: "Too many authentication attempts. Please try again later.",
+    },
+});
+
+const contactLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 5,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: "Too many contact submissions. Please try again later.",
+    },
+});
+
+const orderLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: "Too many order requests. Please try again later.",
+    },
+});
+
 // Allow requests from the frontend application.
 app.use(
     cors({
@@ -37,6 +72,11 @@ app.get("/", (req, res) => {
         message: "Welcome to Coffee Haven API!",
     });
 });
+
+// Apply rate limits before registering the corresponding routes.
+app.use("/api/auth", authLimiter);
+app.post("/api/contact", contactLimiter);
+app.post("/api/orders", orderLimiter);
 
 // Register API routes.
 app.use("/api/contact", contactRoutes);

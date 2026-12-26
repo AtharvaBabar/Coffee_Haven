@@ -7,6 +7,7 @@ The project evolved from a simple responsive landing page into a multi-page appl
 ## ✨ Features
 
 ### Customer Features
+
 - Responsive, multi-page user interface.
 - Dynamic menu fetched from MongoDB.
 - Menu search and category filtering.
@@ -21,6 +22,7 @@ The project evolved from a simple responsive landing page into a multi-page appl
 - Contact form with messages stored in MongoDB.
 
 ### Admin Features
+
 - Admin dashboard with statistics and recent orders.
 - Order management and status updates.
 - Product management (add, edit and delete).
@@ -32,6 +34,7 @@ The project evolved from a simple responsive landing page into a multi-page appl
 ## 🛠️ Built With
 
 ### Frontend
+
 - React.js
 - Vite
 - React Router DOM
@@ -41,6 +44,7 @@ The project evolved from a simple responsive landing page into a multi-page appl
 - Lucide React
 
 ### Backend
+
 - Node.js
 - Express.js
 - MongoDB
@@ -51,6 +55,7 @@ The project evolved from a simple responsive landing page into a multi-page appl
 - CORS
 
 ### Development Tools
+
 - Visual Studio Code
 - Git and GitHub
 - Postman
@@ -61,9 +66,13 @@ The project evolved from a simple responsive landing page into a multi-page appl
 ```text
 Coffee_Haven/
 │
-├── client/                  # React frontend
+├── client/                         # React frontend
 │   ├── public/
+│   │   ├── images/
+│   │   └── favicon.svg
+│   │
 │   ├── src/
+│   │   ├── assets/
 │   │   ├── components/
 │   │   ├── context/
 │   │   ├── pages/
@@ -72,22 +81,28 @@ Coffee_Haven/
 │   │   ├── App.css
 │   │   ├── index.css
 │   │   └── main.jsx
+│   │
 │   ├── index.html
 │   ├── package.json
+│   ├── package-lock.json
+│   ├── eslint.config.js
 │   └── vite.config.js
 │
-├── server/                  # Node.js and Express backend
+├── server/                         # Node.js and Express backend
 │   ├── config/
 │   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   ├── .env
+│   ├── seedMenu.js
+│   ├── server.js
 │   ├── package.json
-│   └── server.js
+│   └── package-lock.json
 │
 ├── .gitignore
 └── README.md
 ```
+
+**Note:** The `server/.env` file is created locally and is intentionally excluded from version control.
 
 ## 🚀 Getting Started
 
@@ -109,6 +124,8 @@ cd Coffee_Haven
 ```
 
 ### 2. Set Up the Backend
+
+Open a terminal:
 
 ```bash
 cd server
@@ -138,7 +155,7 @@ The backend runs at:
 
 ### 3. Set Up the Frontend
 
-Open a second terminal:
+Open a second terminal from the project root:
 
 ```bash
 cd client
@@ -171,14 +188,14 @@ The application uses the `coffee_haven` database.
 
 ## 📡 Main API Routes
 
-| Route | Purpose |
-|---|---|
-| `/api/auth` | Registration and login |
-| `/api/users` | Customer profile and password management |
-| `/api/menu` | Menu retrieval |
-| `/api/orders` | Order placement and customer order history |
-| `/api/contact` | Contact form submissions |
-| `/api/admin` | Admin dashboard and management operations |
+| Route          | Purpose                                    |
+| -------------- | ------------------------------------------ |
+| `/api/auth`    | Registration and login                     |
+| `/api/users`   | Customer profile and password management   |
+| `/api/menu`    | Menu retrieval                             |
+| `/api/orders`  | Order placement and customer order history |
+| `/api/contact` | Contact form submissions                   |
+| `/api/admin`   | Admin dashboard and management operations  |
 
 ## 🧠 What I Learned
 
@@ -224,7 +241,7 @@ Coffee Haven has evolved through multiple versions:
 
 [View the v2.0 Live Demo](https://atharvababar.github.io/Coffee_Haven/)
 
-*Note: The live demo above represents the earlier static v2.0 version, not the full-stack v3.0 application.*
+_Note: The live demo above represents the earlier static v2.0 version, not the full-stack v3.0 application._
 
 ---
 

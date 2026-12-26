@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Package, RefreshCw, AlertCircle } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import API_BASE_URL from "../config/api";
 
 const ORDER_STATUSES = [
   "Pending",
@@ -25,7 +26,7 @@ function AdminOrdersPage() {
     setError("");
 
     try {
-      const response = await fetch("http://localhost:5000/api/admin/orders", {
+      const response = await fetch(`${API_BASE_URL}/admin/orders`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -37,7 +38,8 @@ function AdminOrdersPage() {
         throw new Error(data.message || "Unable to fetch orders.");
       }
 
-      setOrders(data.orders || []);
+      // Ensure the API response contains a valid orders array.
+      setOrders(Array.isArray(data.orders) ? data.orders : []);
     } catch (error) {
       setError(error.message);
     } finally {
@@ -62,7 +64,7 @@ function AdminOrdersPage() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/admin/orders/${orderId}/status`,
+        `${API_BASE_URL}/admin/orders/${orderId}/status`,
         {
           method: "PUT",
           headers: {

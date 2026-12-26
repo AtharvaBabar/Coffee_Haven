@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Mail, MapPin, Clock, Phone, Send } from "lucide-react";
+import API_BASE_URL from "../config/api";
 
 function ContactPage() {
   const [formData, setFormData] = useState({
@@ -33,7 +34,7 @@ function ContactPage() {
     setStatusType("");
 
     try {
-      const response = await fetch("http://localhost:5000/api/contact", {
+      const response = await fetch(`${API_BASE_URL}/contact`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -154,6 +155,7 @@ function ContactPage() {
                 placeholder="Enter your name"
                 value={formData.name}
                 onChange={handleChange}
+                maxLength={100}
                 required
               />
             </div>
@@ -167,6 +169,7 @@ function ContactPage() {
                 placeholder="Enter your email"
                 value={formData.email}
                 onChange={handleChange}
+                maxLength={254}
                 required
               />
             </div>
@@ -180,6 +183,7 @@ function ContactPage() {
                 placeholder="What is this regarding?"
                 value={formData.subject}
                 onChange={handleChange}
+                maxLength={150}
                 required
               />
             </div>
@@ -193,6 +197,7 @@ function ContactPage() {
                 placeholder="Write your message here..."
                 value={formData.message}
                 onChange={handleChange}
+                maxLength={2000}
                 required
               />
             </div>

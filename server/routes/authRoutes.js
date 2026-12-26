@@ -16,7 +16,13 @@ const generateToken = (user) => {
     }
 
     return jwt.sign(
-        { userId: user._id, role: user.role },
+        {
+            userId: user._id,
+            role: user.role,
+
+            // Include the current token version for session invalidation.
+            tokenVersion: user.tokenVersion ?? 0,
+        },
         process.env.JWT_SECRET,
         { expiresIn: "7d" }
     );

@@ -1,4 +1,5 @@
 import { Coffee, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function HomePage() {
   return (
@@ -19,13 +20,13 @@ function HomePage() {
           </p>
 
           <div className="hero-actions">
-            <a href="/menu" className="primary-btn">
+            <Link to="/menu" className="primary-btn">
               Discover Our Menu <ArrowRight size={18} />
-            </a>
+            </Link>
 
-            <a href="/about" className="secondary-btn">
+            <Link to="/about" className="secondary-btn">
               Our Story
-            </a>
+            </Link>
           </div>
 
           <div className="hero-note">
@@ -114,9 +115,9 @@ function HomePage() {
         </div>
 
         <div className="featured-footer">
-          <a href="/menu" className="primary-btn">
+          <Link to="/menu" className="primary-btn">
             Explore Full Menu <ArrowRight size={18} />
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -156,9 +157,9 @@ function HomePage() {
             visit feel a little more special.
           </p>
 
-          <a href="/about" className="story-link">
+          <Link to="/about" className="story-link">
             Discover Our Story <ArrowRight size={17} />
-          </a>
+          </Link>
 
           <div className="story-highlights">
             <div>
@@ -265,9 +266,9 @@ function HomePage() {
             Coffee Haven.
           </p>
 
-          <a href="/menu" className="promo-btn">
+          <Link to="/menu" className="promo-btn">
             Find Your Perfect Cup <ArrowRight size={18} />
-          </a>
+          </Link>
         </div>
       </section>
     </main>

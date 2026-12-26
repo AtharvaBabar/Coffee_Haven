@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Package, ShoppingBag } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import API_BASE_URL from "../config/api";
 
 function MyOrdersPage() {
   const { token } = useAuth();
@@ -16,14 +17,11 @@ function MyOrdersPage() {
 
     const fetchOrders = async () => {
       try {
-        const response = await fetch(
-          "http://localhost:5000/api/orders/my-orders",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
+        const response = await fetch(`${API_BASE_URL}/orders/my-orders`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
           },
-        );
+        });
 
         const result = await response.json();
 
@@ -31,7 +29,7 @@ function MyOrdersPage() {
           throw new Error(result.message || "Unable to fetch your orders.");
         }
 
-        setOrders(result.data);
+        setOrders(Array.isArray(result.data) ? result.data : []);
       } catch (error) {
         setError(error.message);
       } finally {

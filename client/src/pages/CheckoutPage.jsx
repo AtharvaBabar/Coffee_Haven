@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Coffee, ShoppingBag } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
+import API_BASE_URL from "../config/api";
 
 function CheckoutPage() {
   const navigate = useNavigate();
@@ -61,7 +62,7 @@ function CheckoutPage() {
         headers.Authorization = `Bearer ${token}`;
       }
 
-      const response = await fetch("http://localhost:5000/api/orders", {
+      const response = await fetch(`${API_BASE_URL}/orders`, {
         method: "POST",
         headers,
         body: JSON.stringify({

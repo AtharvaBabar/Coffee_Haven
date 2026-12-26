@@ -9,6 +9,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import API_BASE_URL from "../config/api";
 
 function AdminProductsPage() {
   const { token } = useAuth();
@@ -42,7 +43,7 @@ function AdminProductsPage() {
       setIsLoading(true);
       setError("");
 
-      const response = await fetch("http://localhost:5000/api/admin/products", {
+      const response = await fetch(`${API_BASE_URL}/admin/products`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -54,7 +55,8 @@ function AdminProductsPage() {
         throw new Error(data.message || "Failed to fetch products.");
       }
 
-      setProducts(data.products || []);
+      // Ensure the API response contains a valid products array.
+      setProducts(Array.isArray(data.products) ? data.products : []);
     } catch (err) {
       setError(err.message || "Something went wrong.");
     } finally {
@@ -125,8 +127,8 @@ function AdminProductsPage() {
       const isEditing = Boolean(editingProductId);
 
       const url = isEditing
-        ? `http://localhost:5000/api/admin/products/${editingProductId}`
-        : "http://localhost:5000/api/admin/products";
+        ? `${API_BASE_URL}/admin/products/${editingProductId}`
+        : `${API_BASE_URL}/admin/products`;
 
       const response = await fetch(url, {
         method: isEditing ? "PUT" : "POST",
@@ -175,7 +177,7 @@ function AdminProductsPage() {
       setError("");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/products/${product._id}`,
+        `${API_BASE_URL}/admin/products/${product._id}`,
         {
           method: "DELETE",
           headers: {

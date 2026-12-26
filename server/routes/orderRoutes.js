@@ -24,7 +24,7 @@ router.post("/", optionalAuth, async (req, res) => {
             items,
         } = req.body;
 
-        // Validate and normalize customer information
+        // Validate required customer information
         if (
             typeof customerName !== "string" ||
             !customerName.trim() ||
@@ -43,26 +43,39 @@ router.post("/", optionalAuth, async (req, res) => {
             });
         }
 
+        // Normalize customer information
         const normalizedName = customerName.trim();
         const normalizedEmail = customerEmail.trim().toLowerCase();
         const normalizedPhone = customerPhone.trim();
         const normalizedAddress = customerAddress.trim();
 
-        // Basic email format validation
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        // Validate email format and domain structure
+        const emailRegex =
+            /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
-        if (!emailRegex.test(normalizedEmail)) {
+        if (
+            normalizedEmail.length > 254 ||
+            !emailRegex.test(normalizedEmail)
+        ) {
             return res.status(400).json({
                 success: false,
                 message: "Please provide a valid email address.",
             });
         }
 
+        // Validate Indian mobile number (10 digits, starting from 6-9)
+        const phoneRegex = /^[6-9]\d{9}$/;
+
+        if (!phoneRegex.test(normalizedPhone)) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide a valid 10-digit mobile number.",
+            });
+        }
+
         // Prevent excessively long customer information
         if (
             normalizedName.length > 100 ||
-            normalizedEmail.length > 254 ||
-            normalizedPhone.length > 20 ||
             normalizedAddress.length > 500
         ) {
             return res.status(400).json({
@@ -88,6 +101,7 @@ router.post("/", optionalAuth, async (req, res) => {
             if (
                 !item ||
                 typeof item !== "object" ||
+                Array.isArray(item) ||
                 !mongoose.Types.ObjectId.isValid(item.productId) ||
                 !Number.isSafeInteger(item.quantity) ||
                 item.quantity < 1 ||

@@ -13,6 +13,7 @@ import {
   CalendarDays,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import API_BASE_URL from "../config/api";
 
 function AdminDashboardPage() {
   const { token } = useAuth();
@@ -34,7 +35,7 @@ function AdminDashboardPage() {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/admin/stats", {
+        const response = await fetch(`${API_BASE_URL}/admin/stats`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -65,7 +66,7 @@ function AdminDashboardPage() {
   useEffect(() => {
     const fetchRecentOrders = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/admin/orders", {
+        const response = await fetch(`${API_BASE_URL}/admin/orders`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

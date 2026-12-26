@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   UserRound,
   Mail,
@@ -9,9 +9,11 @@ import {
   LockKeyhole,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import API_BASE_URL from "../config/api";
 
 function ProfilePage() {
-  const { token, login } = useAuth();
+  const { token, login, logout } = useAuth();
+  const navigate = useNavigate();
 
   const [profile, setProfile] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -35,14 +37,11 @@ function ProfilePage() {
 
     const fetchProfile = async () => {
       try {
-        const response = await fetch(
-          "http://localhost:5000/api/users/profile",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
+        const response = await fetch(`${API_BASE_URL}/users/profile`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
           },
-        );
+        });
 
         const result = await response.json();
 
@@ -72,7 +71,7 @@ function ProfilePage() {
     setIsSaving(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/users/profile", {
+      const response = await fetch(`${API_BASE_URL}/users/profile`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -91,7 +90,7 @@ function ProfilePage() {
       setName(result.data.name);
       setEmail(result.data.email);
 
-      // Update the customer information stored in AuthContext.
+      // Update customer information stored in AuthContext.
       login(result.data, token);
 
       setIsEditing(false);
@@ -118,20 +117,17 @@ function ProfilePage() {
     setIsChangingPassword(true);
 
     try {
-      const response = await fetch(
-        "http://localhost:5000/api/users/change-password",
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            currentPassword,
-            newPassword,
-          }),
+      const response = await fetch(`${API_BASE_URL}/users/change-password`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
-      );
+        body: JSON.stringify({
+          currentPassword,
+          newPassword,
+        }),
+      });
 
       const result = await response.json();
 
@@ -139,9 +135,15 @@ function ProfilePage() {
         throw new Error(result.message || "Unable to change password.");
       }
 
+      // Clear password fields and invalidate the frontend session.
       setCurrentPassword("");
       setNewPassword("");
-      setSuccess(result.message);
+
+      // The backend invalidates existing tokens after a password change.
+      logout();
+
+      // Require the customer to log in again with the new password.
+      navigate("/login", { replace: true });
     } catch (error) {
       setError(error.message);
     } finally {

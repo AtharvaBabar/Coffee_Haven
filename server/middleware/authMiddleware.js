@@ -4,7 +4,7 @@ const mongoose = require("mongoose");
 const User = require("../models/User");
 
 // Verify a token when one is provided, but allow guests to continue.
-const optionalAuth = (req, res, next) => {
+const optionalAuth = async (req, res, next) => {
     const authHeader = req.headers.authorization;
 
     // No token means this is a guest request.
@@ -36,11 +36,9 @@ const optionalAuth = (req, res, next) => {
         });
     }
 
-    const token = parts[1];
-
     try {
-        // Verify the JWT using the secret stored in environment variables.
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        // Verify the JWT using the configured secret.
+        const decoded = jwt.verify(parts[1], process.env.JWT_SECRET);
 
         // Ensure the token contains a valid MongoDB user ID.
         if (
@@ -53,17 +51,62 @@ const optionalAuth = (req, res, next) => {
             });
         }
 
-        // Attach authenticated user information to the request.
+        // Ensure the token contains a valid version number.
+        if (
+            !Number.isInteger(decoded.tokenVersion) ||
+            decoded.tokenVersion < 0
+        ) {
+            return res.status(401).json({
+                success: false,
+                message: "Invalid token. Please log in again.",
+            });
+        }
+
+        // Fetch the latest account information from MongoDB.
+        const user = await User.findById(decoded.userId).select(
+            "role tokenVersion"
+        );
+
+        if (!user) {
+            return res.status(401).json({
+                success: false,
+                message: "User account not found. Please log in again.",
+            });
+        }
+
+        // Reject tokens issued before the account's latest token version.
+        if (decoded.tokenVersion !== (user.tokenVersion ?? 0)) {
+            return res.status(401).json({
+                success: false,
+                message: "Your session has expired. Please log in again.",
+            });
+        }
+
+        // Attach the latest authenticated user information to the request.
         req.user = {
-            userId: decoded.userId,
-            role: decoded.role,
+            userId: user._id.toString(),
+            role: user.role,
         };
 
         return next();
     } catch (error) {
-        return res.status(401).json({
+        // Handle invalid or expired JWTs.
+        if (
+            error.name === "JsonWebTokenError" ||
+            error.name === "TokenExpiredError" ||
+            error.name === "NotBeforeError"
+        ) {
+            return res.status(401).json({
+                success: false,
+                message: "Invalid or expired token. Please log in again.",
+            });
+        }
+
+        console.error("Authentication error:", error.message);
+
+        return res.status(500).json({
             success: false,
-            message: "Invalid or expired token. Please log in again.",
+            message: "Unable to verify authentication.",
         });
     }
 };

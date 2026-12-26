@@ -31,6 +31,12 @@ const userSchema = new mongoose.Schema(
             maxlength: 128,
         },
 
+        // Increment this value to invalidate previously issued tokens.
+        tokenVersion: {
+            type: Number,
+            default: 0,
+        },
+
         // Customer or administrator account.
         role: {
             type: String,
